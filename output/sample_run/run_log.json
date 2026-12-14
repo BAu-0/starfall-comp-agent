@@ -1,0 +1,607 @@
+{
+  "run_id": "sample_run",
+  "started_at": "2026-12-14T22:43:49+00:00",
+  "finished_at": "2026-12-14T22:43:49+00:00",
+  "durations_by_stage": {
+    "intake_s": 0.074,
+    "rules_s": 0.001,
+    "engine_s": 0.019,
+    "workbook_s": 0.389,
+    "total_s": 0.59
+  },
+  "status": "OK",
+  "model_version": "1.0.0",
+  "agent_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "controls_version": "1.0.0",
+  "integrity": {
+    "status": "VERIFIED",
+    "changed_files": [],
+    "git_commit": "b4cc6ca",
+    "git_clean": false
+  },
+  "folders": {
+    "repo_root": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent",
+    "paths_file": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr\\sample_paths.yaml",
+    "data": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\input",
+    "results": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\output",
+    "memory": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr"
+  },
+  "inputs": [
+    {
+      "source": "roster",
+      "file": "01_Starfall_Workday_Roster.csv",
+      "sha256_before": "2742712130e9a85fae66dc8a088a8c4f06451dcb1bf7a9058d96ab8b69cba8a3",
+      "sha256_after": "2742712130e9a85fae66dc8a088a8c4f06451dcb1bf7a9058d96ab8b69cba8a3",
+      "rows": 18,
+      "row_counts": {
+        "": 18
+      }
+    },
+    {
+      "source": "market",
+      "file": "02_Starfall_Market_Reference_Data.xlsx",
+      "sha256_before": "56be77e6dd8e24f70b1314b488ba5e68a65491200dd21bc1788638d333e57e0e",
+      "sha256_after": "56be77e6dd8e24f70b1314b488ba5e68a65491200dd21bc1788638d333e57e0e",
+      "rows": 48,
+      "row_counts": {
+        "Market Reference": 48
+      }
+    },
+    {
+      "source": "incentives",
+      "file": "03_Starfall_Incentive_Inputs.xlsx",
+      "sha256_before": "386a8142498c5b5f4fdbf24d308aa7856c4c86f48dda9bf27fb6ffa9f298d15b",
+      "sha256_after": "386a8142498c5b5f4fdbf24d308aa7856c4c86f48dda9bf27fb6ffa9f298d15b",
+      "rows": 60,
+      "row_counts": {
+        "Annual Bonus Factors": 21,
+        "Game Milestones": 9,
+        "Plan Rules": 30
+      }
+    },
+    {
+      "source": "equity",
+      "file": "04_Starfall_Equity_Vesting.csv",
+      "sha256_before": "708fd4aa5ffd0a09e2276aa66d247e69827fc6468f1e4601430d0d73deb310ac",
+      "sha256_after": "708fd4aa5ffd0a09e2276aa66d247e69827fc6468f1e4601430d0d73deb310ac",
+      "rows": 36,
+      "row_counts": {
+        "": 36
+      }
+    },
+    {
+      "source": "payroll",
+      "file": "05_Starfall_Payroll_Calendar_and_Mapping.xlsx",
+      "sha256_before": "5217161765ca8e26121c354e3855d044a5533696919f02797b9e103439949b51",
+      "sha256_after": "5217161765ca8e26121c354e3855d044a5533696919f02797b9e103439949b51",
+      "rows": 4,
+      "row_counts": {
+        "Payroll Mapping": 4
+      }
+    },
+    {
+      "source": "controls",
+      "file": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx",
+      "sha256_before": "f89c22c0db0263fe1d67fb87e19b8359eadea83de932fc3e396ba27f8c4e50b7",
+      "sha256_after": "f89c22c0db0263fe1d67fb87e19b8359eadea83de932fc3e396ba27f8c4e50b7",
+      "rows": 33,
+      "row_counts": {
+        "CEO Direction": 12,
+        "Finance Guardrails": 10,
+        "Data Dictionary": 8,
+        "AI Controls": 3
+      }
+    }
+  ],
+  "unmatched_files": [],
+  "hash_mismatches": [],
+  "rules_read": [
+    {
+      "name": "Reporting Currency",
+      "value": "USD",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Reporting Currency",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Decision Horizon",
+      "value": 2027,
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Decision Horizon",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Range Midpoint - Engineering",
+      "value": "P60",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Range Midpoint - Engineering",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Range Midpoint - Game Design",
+      "value": "P60",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Range Midpoint - Game Design",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Range Midpoint - Production",
+      "value": "P50",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Range Midpoint - Production",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "P1-P3 Range Factors",
+      "value": [
+        "0.8",
+        "1",
+        "1.2"
+      ],
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a P1-P3 Range Factors",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "P4-P5 and M3-M5 Range Factors",
+      "value": [
+        "0.75",
+        "1",
+        "1.25"
+      ],
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a P4-P5 and M3-M5 Range Factors",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "US Rounding",
+      "value": {
+        "USD": "1000"
+      },
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a US Rounding",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Mexico Rounding",
+      "value": {
+        "MXN": "10000"
+      },
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Mexico Rounding",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Minimum Guardrail",
+      "value": "P25",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Minimum Guardrail",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Maximum Guardrail",
+      "value": "P90",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Maximum Guardrail",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "Required Executive Output",
+      "value": "Cost, risks, recommendations, unresolved decisions",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Required Executive Output",
+      "category": "CEO Direction"
+    },
+    {
+      "name": "FX Rate (MXN per USD)",
+      "value": "17.5",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a FX Rate: MXN per USD",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "FX Rate (USD per USD)",
+      "value": "1.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a FX Rate: USD per USD",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (Global)",
+      "value": "620000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Total Incentive Cost Envelope: Global",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (Mexico)",
+      "value": "285000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Cost Envelope: Mexico",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (United States)",
+      "value": "335000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Cost Envelope: United States",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (Neon Siege)",
+      "value": "225000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Cost Envelope: Neon Siege",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (Moonbound)",
+      "value": "190000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Cost Envelope: Moonbound",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Envelope (Mythic Harbor)",
+      "value": "205000.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Cost Envelope: Mythic Harbor",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Scenario (10% Incentive Cost Reduction)",
+      "value": "0.1",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Scenario: 10% Incentive Cost Reduction",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Tolerance (Reconciliation)",
+      "value": "1.0",
+      "source_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Finance Guardrails \u203a Tolerance: Reconciliation",
+      "category": "Finance Guardrails"
+    },
+    {
+      "name": "Plan Year Start",
+      "value": "2027-01-01",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Plan Year Start",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Plan Year End",
+      "value": "2027-12-31",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Plan Year End",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Company Weight",
+      "value": "0.5",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Company Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Game-Team Weight",
+      "value": "0.3",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Game-Team Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Individual Weight",
+      "value": "0.2",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Individual Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Minimum Factor",
+      "value": "0",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Minimum Factor",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Maximum Factor",
+      "value": "1.5",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Maximum Factor",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Approval Status",
+      "value": "Approved",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Approval Status",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Launch Weight",
+      "value": "0.3",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Launch Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone 30-Day Retention Weight",
+      "value": "0.3",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone 30-Day Retention Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone 90-Day Net Bookings Weight",
+      "value": "0.4",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone 90-Day Net Bookings Weight",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Maximum Achievement",
+      "value": "1.5",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Maximum Achievement",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Service Requirement",
+      "value": 90,
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Service Requirement",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Active Employment Requirement",
+      "value": "Yes",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Active Employment Requirement",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target P1",
+      "value": "0.08",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target P1",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target P2",
+      "value": "0.1",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target P2",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target P3",
+      "value": "0.12",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target P3",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target P4",
+      "value": "0.15",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target P4",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target P5",
+      "value": "0.2",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target P5",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target M3",
+      "value": "0.15",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target M3",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target M4",
+      "value": "0.2",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target M4",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Annual Bonus Target M5",
+      "value": "0.25",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Target M5",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target P1",
+      "value": "0",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target P1",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target P2",
+      "value": "0.04",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target P2",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target P3",
+      "value": "0.06",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target P3",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target P4",
+      "value": "0.08",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target P4",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target P5",
+      "value": "0.12",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target P5",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target M3",
+      "value": "0.1",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target M3",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target M4",
+      "value": "0.15",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target M4",
+      "category": "Plan Rules"
+    },
+    {
+      "name": "Milestone Target M5",
+      "value": "0.2",
+      "source_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Milestone Target M5",
+      "category": "Plan Rules"
+    }
+  ],
+  "policies": {
+    "P1_leaver_eligibility": "HOLD",
+    "P2_proration_method": "DAILY",
+    "P3_pending_in_forecast": "INCLUDE_PROVISIONAL",
+    "P4_range_guardrail": "CLAMP",
+    "P6_equity_annualization": "PLAN_YEAR_VESTING"
+  },
+  "corrections_applied": [],
+  "exceptions_count": {
+    "blocking": 6,
+    "warning": 13,
+    "info": 14
+  },
+  "reconciliation": {
+    "banner": "ALL CHECKS PASS",
+    "results": [
+      {
+        "id": "RC-01",
+        "description": "Roster rows equal employee calculation rows",
+        "expected": "18",
+        "actual": "18",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-02",
+        "description": "Market rows equal salary range rows",
+        "expected": "48",
+        "actual": "48",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-03",
+        "description": "Total forecast incentive USD equals sum of employee bonus + milestone USD",
+        "expected": "374768.74",
+        "actual": "374768.74",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-04",
+        "description": "Total forecast incentive USD equals sum by country",
+        "expected": "374768.74",
+        "actual": "374768.74",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-05",
+        "description": "Total forecast incentive USD equals sum by game team",
+        "expected": "374768.74",
+        "actual": "374768.74",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-06",
+        "description": "Payroll draft total per currency equals counted forecast per currency",
+        "expected": "374768.74",
+        "actual": "374768.72",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": "MXN: forecast=1933732.99 vs payroll=1933732.99 (diff=0.00); USD: forecast=264269.71 vs payroll=264269.71 (diff=0.00)"
+      },
+      {
+        "id": "RC-07",
+        "description": "Ready + Hold + Rejected equals total payroll lines",
+        "expected": "60",
+        "actual": "60",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-08",
+        "description": "No Ready payroll line has a non-approved source",
+        "expected": "0",
+        "actual": "0",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-09",
+        "description": "No Ready payroll line belongs to an employee with a Blocking exception in scope",
+        "expected": "0",
+        "actual": "0",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-10",
+        "description": "Sum of local base divided by FX equals sum of USD base per currency",
+        "expected": "0.00",
+        "actual": "0.0000",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-11",
+        "description": "Equity rows included plus excluded equals source rows",
+        "expected": "36",
+        "actual": "36",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-12",
+        "description": "Included equity equals attributed plus unattributed equity",
+        "expected": "45296.00",
+        "actual": "45296.00",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-13",
+        "description": "Country envelopes and team envelopes each sum to Global envelope",
+        "expected": "620000.0",
+        "actual": "Country=620000.00, Team=620000.00",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-14",
+        "description": "Bonus weights sum to 1 and milestone weights per team sum to 1",
+        "expected": "1.0",
+        "actual": "max_diff=0.0000",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      },
+      {
+        "id": "RC-15",
+        "description": "Workbook live formulas match engine values (Cross-Check)",
+        "expected": "0",
+        "actual": "NOT RUN",
+        "difference": "",
+        "status": "NOT RUN",
+        "note": "LibreOffice recalculation not available locally; formulas calculate on open in Excel/Sheets"
+      },
+      {
+        "id": "RC-16",
+        "description": "Input file SHA-256 hashes unchanged before and after run",
+        "expected": "UNCHANGED",
+        "actual": "UNCHANGED",
+        "difference": "0.0000",
+        "status": "PASS",
+        "note": ""
+      }
+    ]
+  },
+  "recalc": {
+    "status": "NOT_AVAILABLE",
+    "crosscheck_fails": null
+  },
+  "payroll": {
+    "ready": 41,
+    "hold": 19,
+    "rejected": 0,
+    "ready_usd": "294745.14",
+    "hold_usd": "80023.58"
+  },
+  "agent": {
+    "author_tool": "Antigravity (sample_run baseline)",
+    "notes_total": 19,
+    "accepted": 19,
+    "rejected": 0,
+    "pending": 0,
+    "failed_checks_summary": {}
+  },
+  "decisions_applied": []
+}

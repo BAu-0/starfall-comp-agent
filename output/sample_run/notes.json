@@ -1,0 +1,538 @@
+{
+  "run_id": "sample_run",
+  "agent_version": "1.0.0",
+  "author_tool": "Antigravity (sample_run baseline)",
+  "notes": [
+    {
+      "exception_id": "EX-001",
+      "key": "REF|equity|SF-G007|Employee ID",
+      "priority": "P1",
+      "finding": "Equity grant SF-G007|STF007 cannot be attributed due to duplicate Employee ID.",
+      "why_it_matters": "Leaves annualized equity unattributed outside individual employee Target TDC.",
+      "amounts": [
+        {
+          "amount": 2856.0,
+          "currency": "USD",
+          "amount_ref": "equity.unattributed.SF-G007"
+        }
+      ],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            14,
+            15
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-001"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Which roster row owns grant SF-G007 once the duplicate ID is clarified?",
+      "recommendation": "Re-run attribution after HRIS confirms the unique Employee ID.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-002",
+      "key": "REQ|roster|R15:STF014|Compensation Level",
+      "priority": "P1",
+      "finding": "Employee STF014 on roster row 15 has a blank Compensation Level.",
+      "why_it_matters": "Missing level blocks salary range, bonus target, and milestone calculation.",
+      "amounts": [
+        {
+          "amount": 102000.0,
+          "currency": "USD",
+          "amount_ref": "employee.R15.base_usd"
+        }
+      ],
+      "cite": [
+        {
+          "file": "01_Starfall_Workday_Roster.csv",
+          "rows": [
+            15
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-002"
+        }
+      ],
+      "owner": "HRIS",
+      "question": "What is the official Compensation Level for STF014 on row 15?",
+      "recommendation": "Obtain HRIS confirmation and record level via record_decision.py.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-003",
+      "key": "UNQ|roster|R19:STF007|Employee ID",
+      "priority": "P1",
+      "finding": "Duplicate Employee ID on R19:STF007 across rows [8, 19].",
+      "why_it_matters": "Ambiguous ID places all payroll lines on Hold and blocks equity attribution.",
+      "amounts": [
+        {
+          "amount": 13563.3,
+          "currency": "USD",
+          "amount_ref": "employee.R19.forecast_incentive_usd"
+        }
+      ],
+      "cite": [
+        {
+          "file": "01_Starfall_Workday_Roster.csv",
+          "rows": [
+            8,
+            19
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-003"
+        }
+      ],
+      "owner": "HRIS",
+      "question": "Which roster row belongs to STF007 and what unique ID applies to the second record?",
+      "recommendation": "Keep lines on Hold until HRIS assigns a unique ID and individual factor.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-004",
+      "key": "UNQ|roster|R8:STF007|Employee ID",
+      "priority": "P1",
+      "finding": "Duplicate Employee ID on R8:STF007 across rows [8, 19].",
+      "why_it_matters": "Ambiguous ID places all payroll lines on Hold and blocks equity attribution.",
+      "amounts": [
+        {
+          "amount": 22843.43,
+          "currency": "USD",
+          "amount_ref": "employee.R8.forecast_incentive_usd"
+        }
+      ],
+      "cite": [
+        {
+          "file": "01_Starfall_Workday_Roster.csv",
+          "rows": [
+            8,
+            19
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-004"
+        }
+      ],
+      "owner": "HRIS",
+      "question": "Which roster row belongs to STF007 and what unique ID applies to the second record?",
+      "recommendation": "Keep lines on Hold until HRIS assigns a unique ID and individual factor.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-005",
+      "key": "XFD|equity|SF-G015|Vesting Date",
+      "priority": "P1",
+      "finding": "Equity grant SF-G015|STF015 has vesting tranche earlier than employee hire date.",
+      "why_it_matters": "Tranche is excluded from annualized equity to prevent invalid vest attribution.",
+      "amounts": [
+        {
+          "amount": 3944.0,
+          "currency": "USD",
+          "amount_ref": "equity.excluded_vest_before_hire.SF-G015"
+        }
+      ],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            30,
+            31
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-005"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Should the hire date or grant vesting schedule be corrected for SF-G015?",
+      "recommendation": "Keep tranche excluded until Equity Admin confirms authoritative dates.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-006",
+      "key": "XFD|roster|R12:STF011|Currency",
+      "priority": "P1",
+      "finding": "Pay currency conflicts with local market currency for R12:STF011.",
+      "why_it_matters": "Prevents compa-ratio calculation and holds all payroll lines for this employee.",
+      "amounts": [
+        {
+          "amount": 8395.7,
+          "currency": "USD",
+          "amount_ref": "employee.R12.forecast_incentive_usd"
+        }
+      ],
+      "cite": [
+        {
+          "file": "01_Starfall_Workday_Roster.csv",
+          "rows": [
+            12
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-006"
+        }
+      ],
+      "owner": "HRIS",
+      "question": "Should base pay currency be corrected to MXN or confirmed as a USD exception?",
+      "recommendation": "Keep lines on Hold until HRIS and Payroll confirm pay currency.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-007",
+      "key": "POL|incentives|Moonbound:90-Day Net Bookings|Approval Status",
+      "priority": "P2",
+      "finding": "Milestone Moonbound|90-Day Net Bookings is currently Pending (not approved).",
+      "why_it_matters": "Included provisionally in forecast under P3 while payroll lines remain on Hold.",
+      "amounts": [
+        {
+          "amount": 18523.54,
+          "currency": "USD",
+          "amount_ref": "milestone.pending_usd.Moonbound|90-Day Net Bookings"
+        }
+      ],
+      "cite": [
+        {
+          "file": "03_Starfall_Incentive_Inputs.xlsx",
+          "rows": [
+            7
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-007"
+        }
+      ],
+      "owner": "GAME",
+      "question": "When will Game Team and People+Finance confirm final status for Moonbound 90-Day?",
+      "recommendation": "Hold affected payroll lines until official approval status is confirmed.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-008",
+      "key": "POL|market|Mexico City|Maximum_Guardrail",
+      "priority": "P2",
+      "finding": "Salary ranges in Mexico City|Maximum breached market guardrail and were adjusted under P4.",
+      "why_it_matters": "Ensures range minimums do not fall below P25 and maximums do not exceed P90.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "02_Starfall_Market_Reference_Data.xlsx",
+          "rows": [
+            29,
+            37,
+            39,
+            41
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-008"
+        }
+      ],
+      "owner": "COMP",
+      "question": "Does Compensation Leader accept P4=CLAMP adjustments for Mexico City|Maximum?",
+      "recommendation": "Review clamped ranges on Salary Ranges tab before range publication sign-off.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-009",
+      "key": "POL|market|Mexico City|Minimum_Guardrail",
+      "priority": "P2",
+      "finding": "Salary ranges in Mexico City|Minimum breached market guardrail and were adjusted under P4.",
+      "why_it_matters": "Ensures range minimums do not fall below P25 and maximums do not exceed P90.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "02_Starfall_Market_Reference_Data.xlsx",
+          "rows": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-009"
+        }
+      ],
+      "owner": "COMP",
+      "question": "Does Compensation Leader accept P4=CLAMP adjustments for Mexico City|Minimum?",
+      "recommendation": "Review clamped ranges on Salary Ranges tab before range publication sign-off.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-010",
+      "key": "POL|market|United States Zone 1|Maximum_Guardrail",
+      "priority": "P2",
+      "finding": "Salary ranges in United States Zone 1|Maximum breached market guardrail and were adjusted under P4.",
+      "why_it_matters": "Ensures range minimums do not fall below P25 and maximums do not exceed P90.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "02_Starfall_Market_Reference_Data.xlsx",
+          "rows": [
+            7,
+            13,
+            15
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-010"
+        }
+      ],
+      "owner": "COMP",
+      "question": "Does Compensation Leader accept P4=CLAMP adjustments for United States Zone 1|Maximum?",
+      "recommendation": "Review clamped ranges on Salary Ranges tab before range publication sign-off.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-011",
+      "key": "POL|market|United States Zone 1|Minimum_Guardrail",
+      "priority": "P2",
+      "finding": "Salary ranges in United States Zone 1|Minimum breached market guardrail and were adjusted under P4.",
+      "why_it_matters": "Ensures range minimums do not fall below P25 and maximums do not exceed P90.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "02_Starfall_Market_Reference_Data.xlsx",
+          "rows": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-011"
+        }
+      ],
+      "owner": "COMP",
+      "question": "Does Compensation Leader accept P4=CLAMP adjustments for United States Zone 1|Minimum?",
+      "recommendation": "Review clamped ranges on Salary Ranges tab before range publication sign-off.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-012",
+      "key": "POL|roster|R17:STF016|P1_leaver_eligibility",
+      "priority": "P2",
+      "finding": "Employee R17:STF016 terminated mid-year; policy P1=HOLD applied.",
+      "why_it_matters": "Prorated bonus and eligible milestones are held pending leaver eligibility decision.",
+      "amounts": [
+        {
+          "amount": 17783.21,
+          "currency": "USD",
+          "amount_ref": "employee.R17.forecast_incentive_usd"
+        }
+      ],
+      "cite": [
+        {
+          "file": "01_Starfall_Workday_Roster.csv",
+          "rows": [
+            17
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-012"
+        }
+      ],
+      "owner": "PEOPLE_FINANCE",
+      "question": "Confirm whether leaver STF016 follows HOLD, PAY_PRORATED, or FORFEIT.",
+      "recommendation": "Keep lines on Hold until People + Finance confirm P1 policy.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-013",
+      "key": "STR|02_Starfall_Market_Reference_Data.xlsx|Mexico City|Game Design|P4|P25..P90",
+      "priority": "P2",
+      "finding": "Market percentiles are not ascending for Mexico City|Game Design|P4 (P75 below P60).",
+      "why_it_matters": "Indicates survey data anomaly requiring Compensation Leader verification.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "02_Starfall_Market_Reference_Data.xlsx",
+          "rows": [
+            37
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-013"
+        }
+      ],
+      "owner": "COMP",
+      "question": "Should Mexico City Game Design P4 market percentiles be restated by survey vendor?",
+      "recommendation": "Verify source survey row before final range sign-off.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-014",
+      "key": "UNQ|equity|SF-G010:row37|Duplicate",
+      "priority": "P3",
+      "finding": "Equity row [37] (SF-G010|row:37) is an exact duplicate of an earlier row.",
+      "why_it_matters": "Duplicate row was excluded automatically so equity is counted once.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            37
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-014"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Confirm duplicate equity row 37 should remain excluded and removed in source.",
+      "recommendation": "Keep row excluded and notify Equity Admin to clean source export.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-015",
+      "key": "XFD|equity|SF-G003|Grant Date",
+      "priority": "P3",
+      "finding": "Grant SF-G003|STF003 has Grant Date earlier than employee Hire Date.",
+      "why_it_matters": "Requires Equity Admin confirmation that pre-hire grant date is intentional.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            6,
+            7
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-015"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Is the pre-hire Grant Date for SF-G003|STF003 expected (e.g., offer-date grant)?",
+      "recommendation": "Confirm grant date with Equity Admin while retaining valid post-hire tranches.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-016",
+      "key": "XFD|equity|SF-G008|Grant Date",
+      "priority": "P3",
+      "finding": "Grant SF-G008|STF008 has Grant Date earlier than employee Hire Date.",
+      "why_it_matters": "Requires Equity Admin confirmation that pre-hire grant date is intentional.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            16,
+            17
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-016"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Is the pre-hire Grant Date for SF-G008|STF008 expected (e.g., offer-date grant)?",
+      "recommendation": "Confirm grant date with Equity Admin while retaining valid post-hire tranches.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-017",
+      "key": "XFD|equity|SF-G011|Grant Date",
+      "priority": "P3",
+      "finding": "Grant SF-G011|STF011 has Grant Date earlier than employee Hire Date.",
+      "why_it_matters": "Requires Equity Admin confirmation that pre-hire grant date is intentional.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            22,
+            23
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-017"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Is the pre-hire Grant Date for SF-G011|STF011 expected (e.g., offer-date grant)?",
+      "recommendation": "Confirm grant date with Equity Admin while retaining valid post-hire tranches.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-018",
+      "key": "XFD|equity|SF-G013|Grant Date",
+      "priority": "P3",
+      "finding": "Grant SF-G013|STF013 has Grant Date earlier than employee Hire Date.",
+      "why_it_matters": "Requires Equity Admin confirmation that pre-hire grant date is intentional.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            26,
+            27
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-018"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Is the pre-hire Grant Date for SF-G013|STF013 expected (e.g., offer-date grant)?",
+      "recommendation": "Confirm grant date with Equity Admin while retaining valid post-hire tranches.",
+      "proposed_change": null
+    },
+    {
+      "exception_id": "EX-019",
+      "key": "XFD|equity|SF-G015|Grant Date",
+      "priority": "P3",
+      "finding": "Grant SF-G015|STF015 has Grant Date earlier than employee Hire Date.",
+      "why_it_matters": "Requires Equity Admin confirmation that pre-hire grant date is intentional.",
+      "amounts": [],
+      "cite": [
+        {
+          "file": "04_Starfall_Equity_Vesting.csv",
+          "rows": [
+            30,
+            31
+          ]
+        },
+        {
+          "workbook": "Exceptions",
+          "id": "EX-019"
+        }
+      ],
+      "owner": "EQUITY",
+      "question": "Is the pre-hire Grant Date for SF-G015|STF015 expected (e.g., offer-date grant)?",
+      "recommendation": "Confirm grant date with Equity Admin while retaining valid post-hire tranches.",
+      "proposed_change": null
+    }
+  ],
+  "change_summary": [
+    "First baseline run on the six original synthetic Starfall Interactive source files.",
+    "All 6 sources discovered by headers; all Scopely rules loaded dynamically from files 03, 05, and 06."
+  ],
+  "ceo_summary": "Baseline forecast incentive cost is USD 374768.74 (60.4% of the USD 620,000.00 Global envelope), with Target TDC of USD 1940551.36 and annualized equity of USD 42440.00. Draft payroll holds 41 Ready lines (USD 294745.14) and 19 Hold lines (USD 80023.58), with 0 Rejected. Six Blocking exceptions require HRIS and Equity Admin action before human sign-off. Nothing has been released."
+}

@@ -1,0 +1,671 @@
+{
+  "run_id": "sample_run",
+  "generated_at": "2026-12-14T22:43:49+00:00",
+  "folders": {
+    "repo_root": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent",
+    "paths_file": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr\\sample_paths.yaml",
+    "data": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\input",
+    "results": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\output",
+    "memory": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr"
+  },
+  "integrity": {
+    "status": "VERIFIED",
+    "changed_files": [],
+    "git_commit": "b4cc6ca",
+    "git_clean": false
+  },
+  "reconciliation": {
+    "banner": "ALL CHECKS PASS",
+    "failed_checks": [],
+    "not_run_checks": [
+      "RC-15"
+    ]
+  },
+  "summary": {
+    "headcount": 18,
+    "calculated": 13,
+    "provisional": 4,
+    "blocked": 1,
+    "forecast_incentive_usd": "374768.74",
+    "target_tdc_usd": "1940551.36",
+    "annualized_equity_usd": "42440.00",
+    "envelopes": [
+      {
+        "scope": "Global",
+        "envelope": "620000.00",
+        "forecast": "374768.74",
+        "pct_used": "60.4%",
+        "status": "Within"
+      },
+      {
+        "scope": "Mexico",
+        "envelope": "285000.00",
+        "forecast": "118894.73",
+        "pct_used": "41.7%",
+        "status": "Within"
+      },
+      {
+        "scope": "United States",
+        "envelope": "335000.00",
+        "forecast": "255874.01",
+        "pct_used": "76.4%",
+        "status": "Within"
+      },
+      {
+        "scope": "Neon Siege",
+        "envelope": "225000.00",
+        "forecast": "171359.15",
+        "pct_used": "76.2%",
+        "status": "Within"
+      },
+      {
+        "scope": "Moonbound",
+        "envelope": "190000.00",
+        "forecast": "113977.73",
+        "pct_used": "60.0%",
+        "status": "Within"
+      },
+      {
+        "scope": "Mythic Harbor",
+        "envelope": "205000.00",
+        "forecast": "89431.86",
+        "pct_used": "43.6%",
+        "status": "Within"
+      }
+    ],
+    "payroll": {
+      "ready": 41,
+      "hold": 19,
+      "rejected": 0,
+      "ready_usd": "294745.14",
+      "hold_usd": "80023.58"
+    }
+  },
+  "exceptions": [
+    {
+      "exception_id": "EX-001",
+      "key": "REF|equity|SF-G007|Employee ID",
+      "severity": "Blocking",
+      "family": "REF",
+      "code": "REF-EQ-AMBIGUOUS",
+      "category": "Duplicate",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        14,
+        15
+      ],
+      "record": "SF-G007|STF007",
+      "field": "Employee ID",
+      "detail": "Grant SF-G007 (STF007) cannot be attributed to a single employee because Employee ID 'STF007' is duplicated in the roster.",
+      "rule_ref": "Contract \u00a79.3 (rule 8); Assumption A15",
+      "treatment": "Included as unattributed equity; excluded from individual employee TDC",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": [
+        {
+          "amount": 2856.0,
+          "currency": "USD",
+          "amount_ref": "equity.unattributed.SF-G007",
+          "label": "Unattributed plan-year equity for SF-G007"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-002",
+      "key": "REQ|roster|R15:STF014|Compensation Level",
+      "severity": "Blocking",
+      "family": "REQ",
+      "code": "REQ-LEVEL",
+      "category": "Missing",
+      "source_file": "01_Starfall_Workday_Roster.csv",
+      "source_sheet": "",
+      "source_rows": [
+        15
+      ],
+      "record": "R15:STF014",
+      "field": "Compensation Level",
+      "detail": "Employee STF014 (row 15) is missing Compensation Level.",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Data Dictionary \u203a Compensation Level",
+      "treatment": "Not calculated (Blocked); no payroll lines generated",
+      "owner_suggested": "HRIS",
+      "blocks_payroll": true,
+      "workbook_ref": "Employee Calc!row 15",
+      "amounts": [
+        {
+          "amount": 102000.0,
+          "currency": "USD",
+          "amount_ref": "employee.R15.base_usd",
+          "label": "Annual base pay (USD) for blocked record STF014"
+        },
+        {
+          "amount": 3584.0,
+          "currency": "USD",
+          "amount_ref": "employee.R15.annualized_equity_usd",
+          "label": "Annualized equity (USD) for STF014"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-003",
+      "key": "UNQ|roster|R19:STF007|Employee ID",
+      "severity": "Blocking",
+      "family": "UNQ",
+      "code": "UNQ-EMP-ID",
+      "category": "Duplicate",
+      "source_file": "01_Starfall_Workday_Roster.csv",
+      "source_sheet": "",
+      "source_rows": [
+        8,
+        19
+      ],
+      "record": "R19:STF007",
+      "field": "Employee ID",
+      "detail": "Duplicate Employee ID 'STF007' appears on roster rows [8, 19] for distinct records (this record: row 19, United States, P2).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Data Dictionary \u203a Employee ID",
+      "treatment": "Calculated provisionally; all payroll lines placed on Hold; equity unattributed",
+      "owner_suggested": "HRIS",
+      "blocks_payroll": true,
+      "workbook_ref": "Employee Calc!row 19",
+      "amounts": [
+        {
+          "amount": 13563.3,
+          "currency": "USD",
+          "amount_ref": "employee.R19.forecast_incentive_usd",
+          "label": "Forecast incentive placed on Hold for R19 (STF007)"
+        },
+        {
+          "amount": 13563.3,
+          "currency": "USD",
+          "amount_ref": "payroll.hold_usd.R19",
+          "label": "Total payroll lines on Hold for R19"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-004",
+      "key": "UNQ|roster|R8:STF007|Employee ID",
+      "severity": "Blocking",
+      "family": "UNQ",
+      "code": "UNQ-EMP-ID",
+      "category": "Duplicate",
+      "source_file": "01_Starfall_Workday_Roster.csv",
+      "source_sheet": "",
+      "source_rows": [
+        8,
+        19
+      ],
+      "record": "R8:STF007",
+      "field": "Employee ID",
+      "detail": "Duplicate Employee ID 'STF007' appears on roster rows [8, 19] for distinct records (this record: row 8, Mexico, P4).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Data Dictionary \u203a Employee ID",
+      "treatment": "Calculated provisionally; all payroll lines placed on Hold; equity unattributed",
+      "owner_suggested": "HRIS",
+      "blocks_payroll": true,
+      "workbook_ref": "Employee Calc!row 8",
+      "amounts": [
+        {
+          "amount": 22843.43,
+          "currency": "USD",
+          "amount_ref": "employee.R8.forecast_incentive_usd",
+          "label": "Forecast incentive placed on Hold for R8 (STF007)"
+        },
+        {
+          "amount": 22843.43,
+          "currency": "USD",
+          "amount_ref": "payroll.hold_usd.R8",
+          "label": "Total payroll lines on Hold for R8"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-005",
+      "key": "XFD|equity|SF-G015|Vesting Date",
+      "severity": "Blocking",
+      "family": "XFD",
+      "code": "XFD-VEST-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        30,
+        31
+      ],
+      "record": "SF-G015|STF015",
+      "field": "Vesting Date",
+      "detail": "Grant SF-G015 for STF015 has 2 tranche(s) with Vesting Date earlier than Hire Date (2027-10-15).",
+      "rule_ref": "Contract \u00a79.3 (rule 9)",
+      "treatment": "Tranche(s) excluded from annualized equity; Equity Admin review required",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": [
+        {
+          "amount": 3944.0,
+          "currency": "USD",
+          "amount_ref": "equity.excluded_vest_before_hire.SF-G015",
+          "label": "Excluded vesting-before-hire equity for SF-G015"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-006",
+      "key": "XFD|roster|R12:STF011|Currency",
+      "severity": "Blocking",
+      "family": "XFD",
+      "code": "XFD-CURRENCY",
+      "category": "Conflict",
+      "source_file": "01_Starfall_Workday_Roster.csv",
+      "source_sheet": "",
+      "source_rows": [
+        12
+      ],
+      "record": "R12:STF011",
+      "field": "Currency",
+      "detail": "Employee STF011 (row 12) is paid in USD while market 'Mexico City' uses MXN.",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a Data Dictionary \u203a Base Pay; Assumption A3",
+      "treatment": "Compa-ratio/penetration not calculated; all payroll lines placed on Hold",
+      "owner_suggested": "HRIS",
+      "blocks_payroll": true,
+      "workbook_ref": "Employee Calc!row 12",
+      "amounts": [
+        {
+          "amount": 8395.7,
+          "currency": "USD",
+          "amount_ref": "employee.R12.forecast_incentive_usd",
+          "label": "Forecast incentive placed on Hold for STF011 (currency conflict)"
+        },
+        {
+          "amount": 8395.7,
+          "currency": "USD",
+          "amount_ref": "payroll.hold_usd.R12",
+          "label": "Total payroll lines on Hold for R12"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-007",
+      "key": "POL|incentives|Moonbound:90-Day Net Bookings|Approval Status",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "POL-MS-PENDING",
+      "category": "Pending",
+      "source_file": "03_Starfall_Incentive_Inputs.xlsx",
+      "source_sheet": "Game Milestones",
+      "source_rows": [
+        7
+      ],
+      "record": "Moonbound|90-Day Net Bookings",
+      "field": "Approval Status",
+      "detail": "Moonbound / 90-Day Net Bookings has Approval Status 'Pending' (required: 'Approved').",
+      "rule_ref": "03_Starfall_Incentive_Inputs.xlsx \u203a Plan Rules \u203a Annual Bonus Approval Status; P3=INCLUDE_PROVISIONAL",
+      "treatment": "Included provisionally in forecast (P3=INCLUDE_PROVISIONAL); payroll lines placed on Hold",
+      "owner_suggested": "GAME",
+      "blocks_payroll": false,
+      "workbook_ref": "Milestone Detail",
+      "amounts": [
+        {
+          "amount": 18523.54,
+          "currency": "USD",
+          "amount_ref": "milestone.pending_usd.Moonbound|90-Day Net Bookings",
+          "label": "Provisional forecast for Moonbound / 90-Day Net Bookings"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-008",
+      "key": "POL|market|Mexico City|Maximum_Guardrail",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "APP-GRD",
+      "category": "Policy",
+      "source_file": "02_Starfall_Market_Reference_Data.xlsx",
+      "source_sheet": "Market Reference",
+      "source_rows": [
+        29,
+        37,
+        39,
+        41
+      ],
+      "record": "Mexico City|Maximum",
+      "field": "Guardrail Maximum",
+      "detail": "4 salary range(s) in Mexico City breached the P90 maximum guardrail (Engineering/P4, Game Design/P4, Game Design/M3, Game Design/M5).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Maximum Guardrail; P4=CLAMP",
+      "treatment": "Maximum capped at P90 (P4=CLAMP)",
+      "owner_suggested": "COMP",
+      "blocks_payroll": false,
+      "workbook_ref": "Salary Ranges",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-009",
+      "key": "POL|market|Mexico City|Minimum_Guardrail",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "APP-GRD",
+      "category": "Policy",
+      "source_file": "02_Starfall_Market_Reference_Data.xlsx",
+      "source_sheet": "Market Reference",
+      "source_rows": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "record": "Mexico City|Minimum",
+      "field": "Guardrail Minimum",
+      "detail": "18 salary range(s) in Mexico City breached the P25 minimum guardrail (Engineering/P4, Engineering/P5, Engineering/M3, Engineering/M4, Engineering/M5, Game Design/P4 (+12 more)).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Minimum Guardrail; P4=CLAMP",
+      "treatment": "Minimum raised to P25 (P4=CLAMP)",
+      "owner_suggested": "COMP",
+      "blocks_payroll": false,
+      "workbook_ref": "Salary Ranges",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-010",
+      "key": "POL|market|United States Zone 1|Maximum_Guardrail",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "APP-GRD",
+      "category": "Policy",
+      "source_file": "02_Starfall_Market_Reference_Data.xlsx",
+      "source_sheet": "Market Reference",
+      "source_rows": [
+        7,
+        13,
+        15
+      ],
+      "record": "United States Zone 1|Maximum",
+      "field": "Guardrail Maximum",
+      "detail": "3 salary range(s) in United States Zone 1 breached the P90 maximum guardrail (Engineering/M3, Game Design/P4, Game Design/M3).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Maximum Guardrail; P4=CLAMP",
+      "treatment": "Maximum capped at P90 (P4=CLAMP)",
+      "owner_suggested": "COMP",
+      "blocks_payroll": false,
+      "workbook_ref": "Salary Ranges",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-011",
+      "key": "POL|market|United States Zone 1|Minimum_Guardrail",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "APP-GRD",
+      "category": "Policy",
+      "source_file": "02_Starfall_Market_Reference_Data.xlsx",
+      "source_sheet": "Market Reference",
+      "source_rows": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "record": "United States Zone 1|Minimum",
+      "field": "Guardrail Minimum",
+      "detail": "18 salary range(s) in United States Zone 1 breached the P25 minimum guardrail (Engineering/P4, Engineering/P5, Engineering/M3, Engineering/M4, Engineering/M5, Game Design/P4 (+12 more)).",
+      "rule_ref": "06_Starfall_CEO_Finance_and_AI_Controls.xlsx \u203a CEO Direction \u203a Minimum Guardrail; P4=CLAMP",
+      "treatment": "Minimum raised to P25 (P4=CLAMP)",
+      "owner_suggested": "COMP",
+      "blocks_payroll": false,
+      "workbook_ref": "Salary Ranges",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-012",
+      "key": "POL|roster|R17:STF016|P1_leaver_eligibility",
+      "severity": "Warning",
+      "family": "POL",
+      "code": "POL-LEAVER",
+      "category": "Policy",
+      "source_file": "01_Starfall_Workday_Roster.csv",
+      "source_sheet": "",
+      "source_rows": [
+        17
+      ],
+      "record": "R17:STF016",
+      "field": "Termination Date",
+      "detail": "Employee STF016 (row 17) terminated on 2027-06-15 before payment date; policy P1=HOLD applied.",
+      "rule_ref": "Policy P1 (HOLD); P2 (DAILY)",
+      "treatment": "Prorated bonus and eligible milestones calculated; all payroll lines placed on Hold (P1=HOLD)",
+      "owner_suggested": "PEOPLE_FINANCE",
+      "blocks_payroll": false,
+      "workbook_ref": "Employee Calc!row 17",
+      "amounts": [
+        {
+          "amount": 17783.21,
+          "currency": "USD",
+          "amount_ref": "employee.R17.forecast_incentive_usd",
+          "label": "Prorated forecast incentive for leaver STF016 (P1=HOLD)"
+        },
+        {
+          "amount": 17783.21,
+          "currency": "USD",
+          "amount_ref": "payroll.hold_usd.R17",
+          "label": "Total payroll lines on Hold for R17"
+        }
+      ]
+    },
+    {
+      "exception_id": "EX-013",
+      "key": "STR|02_Starfall_Market_Reference_Data.xlsx|Mexico City|Game Design|P4|P25..P90",
+      "severity": "Warning",
+      "family": "STR",
+      "code": "STR-PCT-ORDER",
+      "category": "Data quality",
+      "source_file": "02_Starfall_Market_Reference_Data.xlsx",
+      "source_sheet": "Market Reference",
+      "source_rows": [
+        37
+      ],
+      "record": "Mexico City|Game Design|P4",
+      "field": "P25..P90",
+      "detail": "Market percentiles are not ascending for Mexico City|Game Design|P4 (P25=1050000, P50=1240000, P60=1340000, P75=1290000, P90=1670000).",
+      "rule_ref": "Contract \u00a710.1 (STR)",
+      "treatment": "Selected midpoint (P60) used as supplied; review required",
+      "owner_suggested": "COMP",
+      "blocks_payroll": false,
+      "workbook_ref": "Salary Ranges!row 37",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-014",
+      "key": "UNQ|equity|SF-G010:row37|Duplicate",
+      "severity": "Warning",
+      "family": "UNQ",
+      "code": "UNQ-EQ-DUP",
+      "category": "Duplicate",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        37
+      ],
+      "record": "SF-G010|row:37",
+      "field": "Equity Row",
+      "detail": "Equity row 37 (STF010, SF-G010) is an exact duplicate of an earlier row.",
+      "rule_ref": "Contract \u00a79.3 (rule 1)",
+      "treatment": "Excluded from totals; counted once",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail!row 37",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-015",
+      "key": "XFD|equity|SF-G003|Grant Date",
+      "severity": "Warning",
+      "family": "XFD",
+      "code": "XFD-GRANT-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        6,
+        7
+      ],
+      "record": "SF-G003|STF003",
+      "field": "Grant Date",
+      "detail": "Grant SF-G003 for STF003 has Grant Date (2025-03-15) earlier than Hire Date (2025-05-12).",
+      "rule_ref": "Contract \u00a710.1 (XFD)",
+      "treatment": "Valid post-hire tranches calculated; confirm grant/hire date with Equity Admin",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-016",
+      "key": "XFD|equity|SF-G008|Grant Date",
+      "severity": "Warning",
+      "family": "XFD",
+      "code": "XFD-GRANT-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        16,
+        17
+      ],
+      "record": "SF-G008|STF008",
+      "field": "Grant Date",
+      "detail": "Grant SF-G008 for STF008 has Grant Date (2025-03-15) earlier than Hire Date (2026-01-05).",
+      "rule_ref": "Contract \u00a710.1 (XFD)",
+      "treatment": "Valid post-hire tranches calculated; confirm grant/hire date with Equity Admin",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-017",
+      "key": "XFD|equity|SF-G011|Grant Date",
+      "severity": "Warning",
+      "family": "XFD",
+      "code": "XFD-GRANT-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        22,
+        23
+      ],
+      "record": "SF-G011|STF011",
+      "field": "Grant Date",
+      "detail": "Grant SF-G011 for STF011 has Grant Date (2025-03-15) earlier than Hire Date (2025-10-01).",
+      "rule_ref": "Contract \u00a710.1 (XFD)",
+      "treatment": "Valid post-hire tranches calculated; confirm grant/hire date with Equity Admin",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-018",
+      "key": "XFD|equity|SF-G013|Grant Date",
+      "severity": "Warning",
+      "family": "XFD",
+      "code": "XFD-GRANT-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        26,
+        27
+      ],
+      "record": "SF-G013|STF013",
+      "field": "Grant Date",
+      "detail": "Grant SF-G013 for STF013 has Grant Date (2025-03-15) earlier than Hire Date (2026-09-01).",
+      "rule_ref": "Contract \u00a710.1 (XFD)",
+      "treatment": "Valid post-hire tranches calculated; confirm grant/hire date with Equity Admin",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": []
+    },
+    {
+      "exception_id": "EX-019",
+      "key": "XFD|equity|SF-G015|Grant Date",
+      "severity": "Warning",
+      "family": "XFD",
+      "code": "XFD-GRANT-HIRE",
+      "category": "Conflict",
+      "source_file": "04_Starfall_Equity_Vesting.csv",
+      "source_sheet": "",
+      "source_rows": [
+        30,
+        31
+      ],
+      "record": "SF-G015|STF015",
+      "field": "Grant Date",
+      "detail": "Grant SF-G015 for STF015 has Grant Date (2025-03-15) earlier than Hire Date (2027-10-15).",
+      "rule_ref": "Contract \u00a710.1 (XFD)",
+      "treatment": "Valid post-hire tranches calculated; confirm grant/hire date with Equity Admin",
+      "owner_suggested": "EQUITY",
+      "blocks_payroll": false,
+      "workbook_ref": "Equity Detail",
+      "amounts": []
+    }
+  ],
+  "info_count": 14,
+  "changes": {
+    "previous_run_id": null,
+    "inputs_changed": [],
+    "rules_changed": [],
+    "totals_delta": {},
+    "employees_added": [],
+    "employees_removed": [],
+    "new_exceptions": [],
+    "cleared_exceptions": [],
+    "payroll_status_changes": [],
+    "unchanged_summary": [
+      "First run \u2014 no prior completed run to compare."
+    ]
+  },
+  "decisions_applied": [],
+  "allowed_owners": [
+    "COMP",
+    "EQUITY",
+    "FINANCE",
+    "GAME",
+    "HRIS",
+    "PAYROLL",
+    "PEOPLE_FINANCE"
+  ],
+  "forbidden_phrases": [
+    "approved",
+    "approving",
+    "released",
+    "submitted",
+    "paid",
+    "resolved"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "totals": {
+    "base_pay_usd": "1669428.57",
+    "target_bonus_usd": "205858.79",
+    "forecast_bonus_usd": "223927.28",
+    "target_milestone_usd": "128408.00",
+    "forecast_milestone_usd": "150841.46",
+    "forecast_incentive_usd": "374768.74",
+    "provisional_incentive_usd": "62585.64",
+    "annualized_equity_usd": "42440.00",
+    "target_tdc_usd": "1940551.36"
+  },
+  "envelopes": {
+    "Global": {"envelope": "620000.00", "forecast": "374768.74", "variance": "245231.26", "scenario": "337291.86"},
+    "Mexico": {"envelope": "285000.00", "forecast": "118894.73", "variance": "166105.27", "scenario": "107005.26"},
+    "United States": {"envelope": "335000.00", "forecast": "255874.01", "variance": "79125.99", "scenario": "230286.61"},
+    "Neon Siege": {"envelope": "225000.00", "forecast": "171359.15", "variance": "53640.85", "scenario": "154223.24"},
+    "Moonbound": {"envelope": "190000.00", "forecast": "113977.73", "variance": "76022.27", "scenario": "102579.96"},
+    "Mythic Harbor": {"envelope": "205000.00", "forecast": "89431.86", "variance": "115568.14", "scenario": "80488.67"}
+  },
+  "payroll": {
+    "ready": 41,
+    "hold": 19,
+    "rejected": 0,
+    "ready_usd": "294745.14",
+    "hold_usd": "80023.58"
+  },
+  "stf001_trace": {
+    "payout_factor": "1.130",
+    "forecast_bonus_local": "160008.00",
+    "forecast_milestone_local": "86730.00",
+    "forecast_incentive_usd": "14099.31"
+  },
+  "guardrails": {
+    "min_clamped_count": 36,
+    "max_clamped_count": 7
+  },
+  "policy_impact": {
+    "P1_leaver_eligibility:PAY_PRORATED": {"delta_forecast": "0.00", "delta_ready": 3, "delta_hold": -3},
+    "P1_leaver_eligibility:FORFEIT": {"delta_forecast": "-17783.21"},
+    "P2_proration_method:MONTHLY": {"delta_forecast": "1128.91"},
+    "P2_proration_method:NONE": {"delta_forecast": "14802.91"},
+    "P3_pending_in_forecast:EXCLUDE": {"delta_forecast": "-18523.54"},
+    "P4_range_guardrail:FLAG_ONLY": {"delta_forecast": "0.00"},
+    "P6_equity_annualization:GRANT_VALUE_OVER_YEARS": {"alt_equity": "16959.75", "delta_tdc": "-23328.48"}
+  }
+}

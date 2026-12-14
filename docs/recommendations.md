@@ -1,0 +1,1 @@
+[Braulio to write: summarize cost posture vs. envelopes, top P1 payroll-blocking risks, concrete recommendations for People/Finance/Comp/HRIS/Equity, and open policy decisions in your own words. This text is copied verbatim into Executive Summary › Section 6.]

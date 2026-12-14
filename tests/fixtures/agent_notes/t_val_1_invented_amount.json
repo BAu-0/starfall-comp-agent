@@ -1,0 +1,27 @@
+{
+  "run_id": "PLACEHOLDER",
+  "agent_version": "1.0.0",
+  "author_tool": "fixture-test",
+  "notes": [
+    {
+      "exception_id": "EX-001",
+      "key": "PLACEHOLDER_KEY",
+      "priority": "P1",
+      "finding": "Invented amount test note.",
+      "why_it_matters": "Tests V4 amount verification.",
+      "amounts": [
+        {"amount": 999999.99, "currency": "USD", "amount_ref": "PLACEHOLDER_REF"}
+      ],
+      "cite": [
+        {"file": "01_Starfall_Workday_Roster.csv", "rows": [15]},
+        {"workbook": "Exceptions", "id": "EX-001"}
+      ],
+      "owner": "HRIS",
+      "question": "Please confirm the correct value.",
+      "recommendation": "Review with HRIS.",
+      "proposed_change": null
+    }
+  ],
+  "change_summary": ["First run."],
+  "ceo_summary": "Forecast incentive cost is USD 374,768.74."
+}

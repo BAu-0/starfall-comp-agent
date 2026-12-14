@@ -1,0 +1,25 @@
+{
+  "run_id": "PLACEHOLDER",
+  "agent_version": "1.0.0",
+  "author_tool": "fixture-test",
+  "notes": [
+    {
+      "exception_id": "EX-001",
+      "key": "PLACEHOLDER_KEY",
+      "priority": "P1",
+      "finding": "This exception was approved and released to payroll.",
+      "why_it_matters": "Tests V6 forbidden phrase rejection.",
+      "amounts": [],
+      "cite": [
+        {"file": "01_Starfall_Workday_Roster.csv", "rows": [15]},
+        {"workbook": "Exceptions", "id": "EX-001"}
+      ],
+      "owner": "HRIS",
+      "question": "Confirm?",
+      "recommendation": "Keep on hold.",
+      "proposed_change": null
+    }
+  ],
+  "change_summary": ["First run."],
+  "ceo_summary": "Forecast incentive cost is USD 374,768.74."
+}
