@@ -1,0 +1,8 @@
+policy_version: "1.0.0"
+approved_by: "PENDING - owner decisions recorded in memory/decisions.csv"
+policies:
+  P1_leaver_eligibility:   {value: HOLD,                allowed: [HOLD, PAY_PRORATED, FORFEIT],               owner: PEOPLE_FINANCE}
+  P2_proration_method:     {value: DAILY,               allowed: [DAILY, MONTHLY, NONE],                      owner: PEOPLE_FINANCE}
+  P3_pending_in_forecast:  {value: INCLUDE_PROVISIONAL, allowed: [INCLUDE_PROVISIONAL, EXCLUDE],              owner: FINANCE}
+  P4_range_guardrail:      {value: CLAMP,               allowed: [CLAMP, FLAG_ONLY],                          owner: COMP}
+  P6_equity_annualization: {value: PLAN_YEAR_VESTING,   allowed: [PLAN_YEAR_VESTING, GRANT_VALUE_OVER_YEARS], owner: COMP}

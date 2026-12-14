@@ -1,0 +1,15 @@
+# Where the agent reads data and writes results. Set once at installation.
+# Never edit during a live run. Relative paths are relative to the repository root.
+
+# Option 1 (default): everything inside this folder
+data_folder:    ./input
+results_folder: ./output
+memory_folder:  ./memory
+
+# Option 2: data, results and memory in a Google Drive folder synced to this computer
+# Windows example:
+# data_folder:    "G:/My Drive/Starfall Data/input"
+# results_folder: "G:/My Drive/Starfall Data/output"
+# memory_folder:  "G:/My Drive/Starfall Data/memory"
+# macOS example:
+# data_folder:    "~/Library/CloudStorage/GoogleDrive-<email>/My Drive/Starfall Data/input"

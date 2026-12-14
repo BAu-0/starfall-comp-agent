@@ -1,0 +1,19 @@
+Employee ID,Fictional Employee Name,Country,City,Game Team,Job Family,Compensation Level,Role Type,Hire Date,Termination Date,Worker Status,FTE,Pay Frequency,Base Pay,Currency,Bonus Plan,Bonus Target Override
+STF001,Maya Ríos,Mexico,Mexico City,Neon Siege,Engineering,P3,Individual Contributor,2024-03-11,,Active,1,Monthly,1180000,MXN,Starfall Annual Bonus 2027,
+STF002,Luca Bennett,United States,Austin,Neon Siege,Engineering,P4,Individual Contributor,2022-08-22,,Active,1,Monthly,154000,USD,Starfall Annual Bonus 2027,
+STF003,Sofia Navarro,Mexico,Mexico City,Moonbound,Game Design,P2,Individual Contributor,2025-05-12,,Active,1,Monthly,780000,MXN,Starfall Annual Bonus 2027,
+STF004,Theo Carter,United States,Los Angeles,Moonbound,Game Design,P5,Individual Contributor,2021-02-01,,Active,1,Monthly,168000,USD,Starfall Annual Bonus 2027,
+STF005,Ana Lucero,Mexico,Mexico City,Mythic Harbor,Production,P3,Individual Contributor,2023-11-06,,Active,1,Monthly,920000,MXN,Starfall Annual Bonus 2027,
+STF006,Owen Park,United States,Austin,Mythic Harbor,Production,M3,Manager,2020-06-15,,Active,1,Monthly,118000,USD,Starfall Annual Bonus 2027,
+STF007,Camila Vega,Mexico,Mexico City,Neon Siege,Engineering,P4,Individual Contributor,2022-01-10,,Active,1,Monthly,1520000,MXN,Starfall Annual Bonus 2027,
+STF008,Jordan Quinn,United States,Los Angeles,Moonbound,Production,P2,Individual Contributor,2026-01-05,,Active,1,Monthly,82000,USD,Starfall Annual Bonus 2027,
+STF009,Elena Marín,Mexico,Mexico City,Mythic Harbor,Game Design,M3,Manager,2019-09-16,,Active,1,Monthly,1180000,MXN,Starfall Annual Bonus 2027,0.18
+STF010,Marcus Reed,United States,Austin,Neon Siege,Engineering,M4,Manager,2018-04-09,,Active,1,Monthly,176000,USD,Starfall Annual Bonus 2027,
+STF011,Valeria Soto,Mexico,Mexico City,Moonbound,Engineering,P2,Individual Contributor,2025-10-01,,Active,1,Monthly,59000,USD,Starfall Annual Bonus 2027,
+STF012,Noah Kim,United States,Los Angeles,Mythic Harbor,Game Design,P3,Individual Contributor,2024-07-08,,Active,1,Monthly,112000,USD,Starfall Annual Bonus 2027,0
+STF013,Isabel Cruz,Mexico,Mexico City,Neon Siege,Production,P1,Individual Contributor,2026-09-01,,Active,1,Monthly,560000,MXN,Starfall Annual Bonus 2027,
+STF014,Ethan Brooks,United States,Austin,Moonbound,Production,,Individual Contributor,2023-05-22,,Active,1,Monthly,102000,USD,Starfall Annual Bonus 2027,
+STF015,Renata Silva,Mexico,Mexico City,Mythic Harbor,Engineering,P1,Individual Contributor,2027-10-15,,Active,1,Monthly,700000,MXN,Starfall Annual Bonus 2027,
+STF016,Caleb Stone,United States,Los Angeles,Neon Siege,Game Design,P4,Individual Contributor,2020-02-17,2027-06-15,Terminated,1,Monthly,136000,USD,Starfall Annual Bonus 2027,
+STF017,Lila Moreno,Mexico,Mexico City,Moonbound,Production,M4,Manager,2017-12-04,,Active,1,Monthly,1480000,MXN,Starfall Annual Bonus 2027,
+STF007,Zane Archer,United States,Austin,Mythic Harbor,Game Design,P2,Individual Contributor,2025-03-03,,Active,1,Monthly,87000,USD,Starfall Annual Bonus 2027,

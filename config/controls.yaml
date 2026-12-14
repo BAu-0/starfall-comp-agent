@@ -1,0 +1,34 @@
+controls_version: "1.0.0"
+
+market_mapping:            # A1 — candidate assumption (Data Dictionary: market derived from country and city)
+  - {country: "Mexico",        city: "Mexico City", market: "Mexico City",          currency: "MXN"}
+  - {country: "United States", city: "Austin",      market: "United States Zone 1", currency: "USD"}
+  - {country: "United States", city: "Los Angeles", market: "United States Zone 1", currency: "USD"}
+
+worker_type_default: "Salaried"   # A9 — roster has no worker type; only option in Payroll Mapping
+
+owners:
+  HRIS:           "HRIS / Workday Data Owner"
+  COMP:           "Compensation Leader"
+  PEOPLE_FINANCE: "People + Finance approvers"
+  GAME:           "Game Team Results Owner"
+  EQUITY:         "Equity Plan Administrator"
+  FINANCE:        "Finance (FX and cost envelopes)"
+  PAYROLL:        "Payroll Owner"
+
+review_thresholds:          # outlier checks (family OUT) — review triggers, never payment rules
+  compa_ratio_low: 0.80
+  compa_ratio_high: 1.20
+  base_vs_market_level_median_factor: 2.5
+  equity_units_vs_median_factor: 3.0
+
+agent:
+  forbidden_phrases: ["approved", "approving", "released", "submitted", "paid", "resolved"]
+  amount_tolerance: 0.01
+  priorities: ["P1", "P2", "P3"]
+  max_finding_words: 40
+  max_question_words: 30
+  max_ceo_summary_words: 150
+
+measurement:
+  seeded_defects: 5

@@ -1,0 +1,3 @@
+data_folder:    ./tests/fixtures/original
+results_folder: ./tests/ci_output/results
+memory_folder:  ./tests/ci_output/memory
