@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -9,9 +10,14 @@ import subprocess
 from typing import Any
 
 from . import MODEL_VERSION
-from .io import sha256_file
 
 MANIFEST_FILENAME = "release_manifest.json"
+
+
+def _sha256_normalized_text(path: Path) -> str:
+    """Hash tracked text files with LF-normalized line endings so Windows/macOS/Linux match."""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def read_agent_version(repo_root: Path) -> str:
@@ -49,7 +55,7 @@ def compute_current_hashes(repo_root: Path) -> dict[str, str]:
     result: dict[str, str] = {}
     for p in collect_tracked_files(repo_root):
         rel = p.relative_to(repo_root).as_posix()
-        result[rel] = sha256_file(p)
+        result[rel] = _sha256_normalized_text(p)
     return result
 
 
