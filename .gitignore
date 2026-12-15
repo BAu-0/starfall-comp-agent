@@ -2,6 +2,7 @@ output/*
 !output/sample_run/
 !output/.gitkeep
 memory/*.csv
+memory/session_operator.json
 tests/ci_output/*
 !tests/ci_output/results/
 !tests/ci_output/memory/

@@ -205,4 +205,4 @@ Count: 14
 - **EX-032** [APP-EXC] `SF-G016|STF016`: Grant SF-G016 (STF016) has 1 tranche(s) vesting after Termination Date. (Forfeited after termination; excluded from annualized equity)
 - **EX-033** [APP-PRO] `R16:STF015`: Employee STF015 (row 16) hired on 2027-10-15 within plan year; proration factor 0.2137 applied (P2=DAILY). (Prorated annual bonus using P2=DAILY)
 
-Nothing in this report is approved or released. Decisions are recorded in `memory/decisions.csv`.
+Nothing in this report is approved or released. Original input files are never modified (`RC-16` verified); decisions are recorded in `memory/decisions.csv`.

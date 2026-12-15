@@ -1466,6 +1466,7 @@ def build_workbook(
         ("Code Integrity", integrity_info.get("status", "NO_MANIFEST")),
         ("Reconciliation Banner", reconciliation["banner"]),
         ("Color Legend", "Blue = source input | Black = same-sheet formula | Green = cross-sheet formula | Gray = engine status/flag | Yellow = human input"),
+        ("Source Immutability (RC-16)", "Original source files in input/ are NEVER modified. Any human corrections are stored in memory/decisions.csv and exported as working copies inside output/<RUN_ID>/working_copies/."),
         ("Privacy Control (A16 / V9)", "No employee names appear anywhere in this workbook. Use Employee ID and Row Key."),
     ]
     for r_i, (k, v) in enumerate(meta_rows, start=4):

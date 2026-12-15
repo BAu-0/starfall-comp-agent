@@ -7,14 +7,24 @@ description: Run the Starfall compensation model, review its exceptions, validat
 
 Run commands from the repository root. Use `python` (or `python3` if `python` is not found).
 
-## Step 0 — Check the environment
-1. Run: `python skills/starfall-review/scripts/run_model.py --check`
+## Step 0 — New-conversation session reviewer & environment check
+1. At the start of a **new conversation**, reset any prior session reviewer and check the environment:
+   `python skills/starfall-review/scripts/run_model.py --check --reset-operator`
 2. If it reports missing packages, ask the user: "May I install pandas, openpyxl and pyyaml
    from requirements.txt?" Install only if they say yes: `pip install -r requirements.txt`.
-3. Tell the user which folders will be used (the command prints them).
+3. Tell the user which folders will be used (the command prints them) and clearly note that
+   original files in the data folder are **never modified**.
+4. **Session reviewer registration (once per conversation):**
+   - If the user has not yet provided their name in this conversation, pause once and show this
+     exact disclaimer before running Step 1:
+     > *"Illustrative demo disclaimer: For demonstration and audit-trail purposes only (in production, reviewer identity is enforced via corporate SSO/RBAC), please enter your name as the authorized reviewer for this session. Only this name will be allowed to record modifications during this conversation, and it resets automatically in any new conversation."*
+   - Once the user provides their name (or if they already gave it in their opening message),
+     pass `--operator "<user name>"` to `run_model.py` in Step 1 so it is locked for the session.
 
 ## Step 1 — Run the model
-1. Run: `python skills/starfall-review/scripts/run_model.py`
+1. Run: `python skills/starfall-review/scripts/run_model.py --operator "<session reviewer>"`
+   (On reruns within the same conversation, `--operator` may be omitted because the session
+   reviewer is already registered in `memory/session_operator.json`.)
 2. The last line printed is JSON: `{"status": ..., "run_id": ..., "run_folder": ...}`.
 3. If status is `"STOP"`: open `<run_folder>/STOP.md`, tell the user exactly what is missing
    (file, sheet, column or rule) and how to fix it. Then stop. Do not continue.
@@ -56,16 +66,22 @@ It writes `<run_folder>/Agent_Review_Report.md` from validated notes only.
 
 ## Step 7 — Report to the user (chat)
 Use the "Chat message template" below. Cite files, rows, tabs and exception IDs exactly.
-End by asking the user to decide each P1 item, including their name.
+Remind the user that original source files are never modified, and ask what they decide on
+the P1 items (no need to repeat their name — the registered session reviewer is already active).
 
 ## Step 8 — Record decisions (only if the user decides)
-For each decision the user states with their name, run:
-`python skills/starfall-review/scripts/record_decision.py --key "<exception key>" --type <TYPE> [--field "<field>" --value "<value>"] --by "<user name>" --quote "<user's exact words>"`
+For each decision the user states, run:
+`python skills/starfall-review/scripts/record_decision.py --key "<exception key>" --type <TYPE> [--field "<field>" --value "<value>"] --by "<name>" --quote "<user's exact words>"`
 Types: `CORRECT_VALUE`, `EXCLUDE_FROM_PAYROLL`, `KEEP_ON_HOLD`, `ESCALATE`.
-- If the user did not give a name, ask for it. Do not record without a name.
+- Use the registered session reviewer name as `--by` automatically (so the user does not have
+  to repeat their name on every change).
+- If the user explicitly tries to record a decision under a **different** name than the
+  registered session reviewer, pass that claimed name to `--by` so `record_decision.py`
+  mechanically rejects it and explain the session-lock rule.
 - If the tool rejects the decision, tell the user why.
-- After recording, go back to Step 1 (a new run). In Step 7, include the "Decision impact"
-  section from the report.
+- After recording, go back to Step 1 (a new run). Original files stay untouched (`RC-16` verified)
+  and adjusted working copies are written to `<run_folder>/working_copies/`. In Step 7, include
+  the "Decision impact" section from the report.
 
 ## Stop condition
 Stop after Step 7 (or after the rerun in Step 8). Never continue to approve, release or
@@ -119,5 +135,5 @@ Checks: `<ALL CHECKS PASS / CHECK FAILURES – DO NOT USE>` · Code: `<VERIFIED/
 **Totals:** forecast incentive cost USD `<x>` (`<y>`% of the global envelope). Payroll draft: `<a>` Ready, `<b>` Hold, `<c>` Rejected. Nothing has been released.
 **Items that block payroll (P1):** for each: title — amount — owner — 📄 source file and rows — 📊 workbook tab and ID — ❓ question.
 **What changed vs. the previous run:** bullets.
-📁 **Your files:** `<run_folder>` → `Agent_Review_Report.md` · `Starfall_Comp_Model.xlsx` · `payroll_draft.csv` · `run_log.json`
-**What do you decide on the P1 items? Please include your name.**
+📁 **Your files:** `<run_folder>` → `Agent_Review_Report.md` · `Starfall_Comp_Model.xlsx` · `payroll_draft.csv` · `run_log.json` *(plus `working_copies/` when human corrections are applied; original files in `input/` are never modified)*
+**Active session reviewer:** `<session reviewer>` *(illustrative demo control; resets on a new conversation)* — **What do you decide on the P1 items?**

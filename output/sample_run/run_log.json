@@ -1,13 +1,13 @@
 {
   "run_id": "sample_run",
-  "started_at": "2026-12-14T22:43:49+00:00",
-  "finished_at": "2026-12-14T22:43:49+00:00",
+  "started_at": "2026-12-15T02:10:50+00:00",
+  "finished_at": "2026-12-15T02:10:51+00:00",
   "durations_by_stage": {
-    "intake_s": 0.074,
-    "rules_s": 0.001,
-    "engine_s": 0.019,
-    "workbook_s": 0.389,
-    "total_s": 0.59
+    "intake_s": 0.217,
+    "rules_s": 0.003,
+    "engine_s": 0.045,
+    "workbook_s": 0.918,
+    "total_s": 1.433
   },
   "status": "OK",
   "model_version": "1.0.0",
@@ -17,15 +17,15 @@
   "integrity": {
     "status": "VERIFIED",
     "changed_files": [],
-    "git_commit": "b4cc6ca",
+    "git_commit": "6a570f0",
     "git_clean": false
   },
   "folders": {
     "repo_root": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent",
-    "paths_file": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr\\sample_paths.yaml",
+    "paths_file": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_gmxmdi86\\sample_paths.yaml",
     "data": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\input",
     "results": "C:\\Users\\bayit\\.gemini\\antigravity\\scratch\\starfall-agent\\output",
-    "memory": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_sl3l6rrr"
+    "memory": "C:\\Users\\bayit\\AppData\\Local\\Temp\\starfall_sample_mem_gmxmdi86"
   },
   "inputs": [
     {
@@ -603,5 +603,7 @@
     "pending": 0,
     "failed_checks_summary": {}
   },
-  "decisions_applied": []
+  "decisions_applied": [],
+  "session_operator": null,
+  "working_copies": []
 }

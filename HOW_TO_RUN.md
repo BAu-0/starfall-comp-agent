@@ -26,7 +26,8 @@ python skills/starfall-review/scripts/run_model.py --check
 | AI Tool | How to open `starfall-agent/` | What to say | Tested (Step 7) |
 |---|---|---|---|
 | **Antigravity / Gemini CLI / Codex / Claude Code** | Open the `starfall-agent/` folder as your workspace | `"Run the Starfall review."` | *Pending Braulio M1/M3* |
-| **Claude (Chat) / ChatGPT (Code Interpreter)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | *Pending Braulio M2/M3* |
+| **Claude (Chat / Desktop)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | ✅ Tested (`M2` & `M5`, `19/19` & `18/18` notes accepted, `Code: VERIFIED`) |
+| **ChatGPT (Code Interpreter)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | *Ready to test (`M3`)* |
 | **No AI (Deterministic Backend Only)** | Open a terminal in `starfall-agent/` | `python skills/starfall-review/scripts/run_model.py` | ✅ Verified (`pytest` + CI) |
 
 > **Chat tools note (Claude / ChatGPT):** Chat sandboxes work on an uploaded copy of the folder (Option 1 — Local mode only). Download the generated `Starfall_Comp_Model.xlsx`, `Agent_Review_Report.md`, `payroll_draft.csv`, and `run_log.json` directly from the chat.
@@ -82,12 +83,12 @@ What do you decide on the P1 items? Please include your name.
 
 ---
 
-## 6. Recording a Human Decision
+## 6. Recording a Human Decision (Session Reviewer & Immutable Inputs)
 
-When a human owner decides an item, state the decision **with your name**, for example:
-> *"My name is Braulio Gonzalez. For STF014, set Compensation Level to P3."*
-
-The AI records it in `memory/decisions.csv` via `record_decision.py` (never editing source files) and reruns the model so the new report shows the exact **Decision impact**.
+- **Once per conversation:** At the start of a new conversation, the agent resets any previous reviewer and shows an illustrative demo disclaimer asking you to confirm your name once (in production, identity comes from corporate SSO/RBAC). During that conversation, only that registered reviewer can record modifications — if another name is attempted, `record_decision.py` rejects it mechanically.
+- **No need to repeat your name:** After confirming your name at the start, simply state your decision, for example:
+  > *"For STF014, set Compensation Level to P3."*
+- **Original files are never modified (`RC-16` SHA-256 verified):** Corrections are stored in `memory/decisions.csv`, applied in memory during recalculation, and exported as name-free adjusted working copies inside `output/<RUN_ID>/working_copies/` alongside the updated `Starfall_Comp_Model.xlsx`.
 
 ---
 

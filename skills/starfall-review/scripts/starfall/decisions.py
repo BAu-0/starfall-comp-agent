@@ -6,6 +6,7 @@ import copy
 import csv
 from datetime import datetime, timezone
 from decimal import Decimal
+import json
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +50,55 @@ CORRECTABLE_FIELDS: dict[str, tuple[str, str]] = {
     "Achievement Multiplier": ("incentives", "Game Milestones"),
     "Approval Status": ("incentives", "Game Milestones"),
 }
+
+
+SESSION_OPERATOR_FILENAME = "session_operator.json"
+OPERATOR_DISCLAIMER = (
+    "Illustrative demo control only: reviewer identity is registered once per session "
+    "and resets on every new conversation. In production, identity is enforced via corporate SSO/RBAC."
+)
+
+
+def session_operator_path(memory_folder: Path) -> Path:
+    return memory_folder / SESSION_OPERATOR_FILENAME
+
+
+def set_session_operator(memory_folder: Path, operator_name: str) -> dict[str, str]:
+    """Register the authorized reviewer for the current conversation session."""
+    clean = (operator_name or "").strip()
+    if not clean:
+        raise ValueError("Session operator name cannot be empty.")
+    payload = {
+        "operator": clean,
+        "set_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "disclaimer": OPERATOR_DISCLAIMER,
+    }
+    path = session_operator_path(memory_folder)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def get_session_operator(memory_folder: Path) -> str | None:
+    """Return the active session operator name if registered, else None."""
+    path = session_operator_path(memory_folder)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        val = str(data.get("operator", "")).strip()
+        return val if val else None
+    except Exception:
+        return None
+
+
+def clear_session_operator(memory_folder: Path) -> bool:
+    """Reset the active session operator (used when starting a new conversation)."""
+    path = session_operator_path(memory_folder)
+    if path.is_file():
+        path.unlink()
+        return True
+    return False
 
 
 def decisions_csv_path(memory_folder: Path) -> Path:
@@ -172,7 +222,19 @@ def record_decision(
     recorded_by_tool: str = "cli",
 ) -> tuple[bool, dict[str, str], str]:
     """Validate and record a human decision in memory/decisions.csv."""
+    active_operator = get_session_operator(memory_folder)
     by_clean = (decided_by or "").strip()
+    if active_operator:
+        if not by_clean:
+            by_clean = active_operator
+        elif by_clean.lower() != active_operator.lower():
+            return (
+                False,
+                {},
+                f"Rejected: active session reviewer is '{active_operator}'. "
+                f"'{by_clean}' is not authorized to record modifications in this session "
+                "(illustrative demo control; resets on a new conversation; SSO/RBAC in production).",
+            )
     quote_clean = (quote or "").strip()
     if not by_clean:
         return False, {}, "Rejected: --by (human decision-maker name) is required."
@@ -345,3 +407,59 @@ def apply_active_decisions(
         save_decisions(memory_folder, decisions)
 
     return working, applied_log, excluded_row_keys
+
+
+def export_working_copies(
+    *,
+    loaded_working: LoadedData,
+    decisions_applied: list[dict[str, Any]],
+    run_folder: Path,
+) -> list[str]:
+    """Write name-free adjusted working copies inside <run_folder>/working_copies/ when corrections were applied."""
+    correct_decisions = [d for d in decisions_applied if d.get("type") == "CORRECT_VALUE"]
+    if not correct_decisions:
+        return []
+
+    wc_dir = run_folder / "working_copies"
+    wc_dir.mkdir(parents=True, exist_ok=True)
+    exported: list[str] = []
+
+    touched_sources = sorted({d["source"] for d in correct_decisions if d.get("source")})
+    for src_key in touched_sources:
+        src = loaded_working.sources.get(src_key)
+        if src is None:
+            continue
+        if src_key == "roster":
+            rows = src.tables.get("", [])
+            headers = [h for h in src.headers_by_sheet.get("", []) if h != "Fictional Employee Name"]
+            out_file = wc_dir / f"{Path(src.filename).stem}_adjusted.csv"
+            with out_file.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["Source Row", *headers])
+                for r in rows:
+                    writer.writerow([r["_source_row"], *["" if r.get(h) is None else r.get(h) for h in headers]])
+            exported.append(out_file.name)
+        elif src_key == "incentives":
+            rows = src.tables.get("Game Milestones", [])
+            headers = list(src.headers_by_sheet.get("Game Milestones", []))
+            out_file = wc_dir / f"{Path(src.filename).stem}_Game_Milestones_adjusted.csv"
+            with out_file.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["Source Row", *headers])
+                for r in rows:
+                    writer.writerow([r["_source_row"], *["" if r.get(h) is None else r.get(h) for h in headers]])
+            exported.append(out_file.name)
+
+    readme = wc_dir / "README.txt"
+    lines = [
+        "Starfall Working Copies (Adjusted Inputs)",
+        "=========================================",
+        "Original source files in data_folder (input/) are NEVER modified (verified by RC-16 SHA-256 hashes).",
+        "These name-free working copies reflect the active human corrections applied in memory for this run:",
+        "",
+    ]
+    for d in correct_decisions:
+        lines.append(f"- {d['decision_id']} (by {d['by']} at {d['at']}): {d['effect_summary']}")
+    readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    exported.append(readme.name)
+    return exported

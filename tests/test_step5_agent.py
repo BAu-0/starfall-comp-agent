@@ -317,3 +317,70 @@ def test_t_integ_detects_single_byte_modification(repo_root: Path, tmp_path: Pat
     res = check_integrity(fake_repo)
     assert res["status"] == "MODIFIED"
     assert "skills/starfall-review/scripts/starfall/__init__.py" in res["changed_files"]
+
+
+def test_t_dec_5_session_operator_lock_and_working_copies(repo_root: Path, temp_workspace: dict) -> None:
+    """T-DEC-5: Session reviewer lock blocks mismatched names, resets on new session, and exports name-free working_copies."""
+    paths_yaml = temp_workspace["paths_yaml"]
+    roster_path = temp_workspace["data"] / "01_Starfall_Workday_Roster.csv"
+    orig_hash = sha256_file(roster_path)
+
+    # Register session operator at run start
+    p_run1 = _run_script(
+        repo_root,
+        "run_model.py",
+        "--paths", str(paths_yaml),
+        "--run-id", "op_run_1",
+        "--operator", "Braulio Gonzalez",
+    )
+    assert p_run1.returncode == 0, p_run1.stdout + p_run1.stderr
+    state1 = json.loads((temp_workspace["results"] / "op_run_1" / "engine_state.json").read_text(encoding="utf-8"))
+    ex_stf014 = next(e for e in state1["exceptions"] if e["code"] == "REQ-LEVEL" and "STF014" in e["record"])
+
+    # Different user name MUST be rejected mechanically
+    p_bad = _run_script(
+        repo_root,
+        "record_decision.py",
+        "--key", ex_stf014["key"],
+        "--type", "CORRECT_VALUE",
+        "--field", "Compensation Level",
+        "--value", "P3",
+        "--by", "Other Person",
+        "--quote", "Unauthorized attempt",
+        "--paths", str(paths_yaml),
+    )
+    assert p_bad.returncode == 2
+    assert "not authorized" in p_bad.stdout
+
+    # Registered operator succeeds even without repeating --by
+    p_ok = _run_script(
+        repo_root,
+        "record_decision.py",
+        "--key", ex_stf014["key"],
+        "--type", "CORRECT_VALUE",
+        "--field", "Compensation Level",
+        "--value", "P3",
+        "--quote", "Set STF014 to P3",
+        "--paths", str(paths_yaml),
+    )
+    assert p_ok.returncode == 0, p_ok.stdout
+    assert "Braulio Gonzalez" in p_ok.stdout
+
+    # Rerun generates name-free working_copies/ while leaving original input untouched
+    p_run2 = _run_script(repo_root, "run_model.py", "--paths", str(paths_yaml), "--run-id", "op_run_2")
+    assert p_run2.returncode == 0, p_run2.stdout + p_run2.stderr
+    assert sha256_file(roster_path) == orig_hash
+
+    wc_dir = temp_workspace["results"] / "op_run_2" / "working_copies"
+    adj_csv = wc_dir / "01_Starfall_Workday_Roster_adjusted.csv"
+    assert adj_csv.is_file()
+    assert (wc_dir / "README.txt").is_file()
+    adj_text = adj_csv.read_text(encoding="utf-8")
+    assert "Fictional Employee Name" not in adj_text
+    assert "STF014" in adj_text
+
+    # Reset operator for a new conversation
+    p_rst = _run_script(repo_root, "run_model.py", "--check", "--reset-operator", "--paths", str(paths_yaml))
+    assert p_rst.returncode == 0
+    assert "Session reviewer: RESET" in p_rst.stdout
+    assert not (temp_workspace["memory"] / "session_operator.json").exists()

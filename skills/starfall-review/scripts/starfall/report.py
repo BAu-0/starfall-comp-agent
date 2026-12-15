@@ -106,6 +106,7 @@ def render_review_report(
     decisions_applied = engine_state.get("decisions_applied") or []
     if decisions_applied:
         lines.append("## Decision impact")
+        lines.append("_Original source files in `input/` remain untouched (`RC-16` SHA-256 verified); adjusted working copies are saved in `working_copies/` inside this run folder._")
         for d in decisions_applied:
             lines.append(f"- **{d['decision_id']}** ({d['type']}, by {d['by']} at {d['at']}): {d['effect_summary']}")
         if not changes.get("is_first_run") and changes.get("totals_delta"):
@@ -161,6 +162,6 @@ def render_review_report(
     for ie in info_exs:
         lines.append(f"- **{ie['exception_id']}** [{ie['code']}] `{ie['record']}`: {ie['detail']} ({ie['treatment']})")
     lines.append("")
-    lines.append("Nothing in this report is approved or released. Decisions are recorded in `memory/decisions.csv`.")
+    lines.append("Nothing in this report is approved or released. Original input files are never modified (`RC-16` verified); decisions are recorded in `memory/decisions.csv`.")
     lines.append("")
     return "\n".join(lines)

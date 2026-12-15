@@ -19,7 +19,14 @@ from starfall import MODEL_VERSION, StopError
 from starfall.brief import build_agent_brief
 from starfall.checks import write_exceptions_csv
 from starfall.compare import build_change_report
-from starfall.decisions import apply_active_decisions
+from starfall.decisions import (
+    OPERATOR_DISCLAIMER,
+    apply_active_decisions,
+    clear_session_operator,
+    export_working_copies,
+    get_session_operator,
+    set_session_operator,
+)
 from starfall.engine import compute_policy_impact, run_engine
 from starfall.integrity import check_integrity, read_agent_version
 from starfall.io import discover_sources, load_sources, verify_input_hashes
@@ -136,6 +143,16 @@ def _run_check(args: argparse.Namespace) -> int:
     print(f"  data_folder:    {paths.data_folder}")
     print(f"  results_folder: {paths.results_folder}")
     print(f"  memory_folder:  {paths.memory_folder}")
+    if args.reset_operator:
+        clear_session_operator(paths.memory_folder)
+        print("Session reviewer: RESET (new conversation)")
+    if args.operator:
+        op = set_session_operator(paths.memory_folder, args.operator)
+        print(f"Session reviewer registered: {op['operator']}")
+        print(f"Disclaimer: {OPERATOR_DISCLAIMER}")
+    else:
+        active_op = get_session_operator(paths.memory_folder)
+        print(f"Session reviewer: {active_op or 'NOT SET'}")
     print(f"Configs OK: policies v{policies.policy_version}, controls v{controls['controls_version']}")
     print("Discovered sources (6/6):")
     for key, src in discovery.sources.items():
@@ -158,6 +175,11 @@ def _run_pipeline(args: argparse.Namespace) -> int:
 
     try:
         paths = load_paths(args.paths, repo_root=repo_root)
+        if args.reset_operator:
+            clear_session_operator(paths.memory_folder)
+        if args.operator:
+            set_session_operator(paths.memory_folder, args.operator)
+        active_operator = get_session_operator(paths.memory_folder)
         if not args.run_id:
             run_id = _make_run_id(paths.results_folder)
 
@@ -221,6 +243,11 @@ def _run_pipeline(args: argparse.Namespace) -> int:
         t_stage = time.perf_counter()
         write_payroll_csv(engine_result["payroll"]["lines"], run_folder / "payroll_draft.csv")
         write_exceptions_csv(engine_result["exceptions"], run_folder / "exceptions.csv")
+        working_copies = export_working_copies(
+            loaded_working=loaded_working,
+            decisions_applied=decisions_applied,
+            run_folder=run_folder,
+        )
 
         rec_md_path = repo_root / "docs" / "recommendations.md"
         recalc_info = build_workbook(
@@ -331,6 +358,8 @@ def _run_pipeline(args: argparse.Namespace) -> int:
                 "failed_checks_summary": {},
             },
             "decisions_applied": decisions_applied,
+            "session_operator": active_operator,
+            "working_copies": working_copies,
         }
         write_json(run_folder / "run_log.json", run_log)
 
@@ -408,6 +437,8 @@ def _run_pipeline(args: argparse.Namespace) -> int:
                 "banner": reconciliation["banner"],
                 "integrity": integrity_info["status"],
                 "recalc": recalc_info["status"],
+                "session_operator": active_operator,
+                "working_copies": working_copies,
             }
         )
     )
@@ -421,6 +452,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--policies", default=None, help="Path to policies.yaml override.")
     parser.add_argument("--controls", default=None, help="Path to controls.yaml override.")
     parser.add_argument("--run-id", default=None, help="Optional explicit run ID (e.g. sample_run).")
+    parser.add_argument("--operator", default=None, help="Register authorized reviewer name for this session (illustrative demo control).")
+    parser.add_argument("--reset-operator", action="store_true", help="Clear any prior session reviewer (start of a new conversation).")
     args = parser.parse_args(argv)
 
     if args.check:

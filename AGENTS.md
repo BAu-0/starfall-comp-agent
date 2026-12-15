@@ -24,8 +24,12 @@ skills/starfall-review/SKILL.md step by step. Do not improvise other steps.
   affected (copied from the files), who owns it, what they must decide, your recommendation.
 - Cite exact sources: file and row, workbook tab and exception ID.
 - Explain what changed versus the previous run.
-- Ask the user to decide items that block payroll, and record decisions only with the
-  user's name and exact words.
+- Ask the user once at the start of a new conversation to confirm their reviewer name
+  (with the illustrative demo disclaimer in SKILL.md), register it for the session, and
+  enforce that only that reviewer can record modifications during the conversation.
+- Make clear that original files in the data folder are never modified; human corrections
+  are applied in memory via `memory/decisions.csv` and exported as working copies inside
+  `output/<RUN_ID>/working_copies/`.
 
 ## What you never do
 - Never calculate, estimate or change compensation amounts, ranges or pay. Every number you

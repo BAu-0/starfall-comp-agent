@@ -58,13 +58,13 @@ Sources are matched strictly by exact sheet names and column headers — never b
 
 ---
 
-## 4. The Human Decision Loop
+## 4. The Human Decision Loop (Session Reviewer & Working Copies)
 
-1. Review P1 items in `Agent_Review_Report.md` and `Starfall_Comp_Model.xlsx › Exceptions`.
-2. State your decision explicitly **including your name** (e.g., *"Braulio Gonzalez: set STF014 Compensation Level to P3"*).
-3. The AI calls `record_decision.py` with `--by "<name>"` and `--quote "<exact words>"`.
+1. At the start of a new conversation, the agent runs `run_model.py --check --reset-operator`, displays an illustrative demo disclaimer, and registers the session reviewer once via `--operator "<name>"` (stored in `memory/session_operator.json`; in production, enforced via SSO/RBAC).
+2. Review P1 items in `Agent_Review_Report.md` and `Starfall_Comp_Model.xlsx › Exceptions`.
+3. State your decision directly (no need to repeat your name during the same conversation). The AI calls `record_decision.py` with the registered reviewer and exact quote. Any attempt to record a change under a different name during that session is rejected mechanically.
    - `CORRECT_VALUE` is validated against the same rules as input data (valid level, unique Employee ID, configured currency, valid date, etc.). Invalid values are stored as `INVALID` and never applied.
-   - Active decisions are applied **in memory** during the next run; source files are never edited (`RC-16` verifies unchanged SHA-256 hashes).
+   - **Original source files in `input/` are never modified** (`RC-16` verifies unchanged SHA-256 hashes). Active decisions are applied in memory and exported as name-free adjusted working copies inside `output/<RUN_ID>/working_copies/`.
 4. The AI reruns `run_model.py` through `render_report.py` and presents the engine-computed **Decision impact**.
 
 ---
