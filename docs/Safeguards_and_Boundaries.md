@@ -42,7 +42,7 @@ This document defines the safety controls, operating boundaries, third-party dat
 
 - **Operator's AI tool:** Receives the local `starfall-agent/` folder (or uploaded zip) containing synthetic assessment data. Because the workflow is AI-agnostic (`AGENTS.md` + `SKILL.md`), the organization chooses its own approved AI environment.
 - **Google Drive (optional storage):** Used only when the operator explicitly configures Option 2 in `config/paths.yaml` or accesses the view-only submission folder.
-- **GitHub (private repository):** Stores code, tests, docs, and synthetic assessment fixtures under branch protection, secret scanning, and push protection.
+- **GitHub (public repository):** Stores code, tests, docs, and synthetic assessment fixtures (`https://github.com/BAu-0/starfall-comp-agent`) so any reviewer can inspect version history, CI checks, and release tags directly; contains strictly synthetic assessment data with zero secrets or PII.
 
 ---
 
