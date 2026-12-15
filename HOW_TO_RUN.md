@@ -27,7 +27,7 @@ python skills/starfall-review/scripts/run_model.py --check
 |---|---|---|---|
 | **Antigravity / Gemini CLI / Codex / Claude Code** | Open the `starfall-agent/` folder as your workspace | `"Run the Starfall review."` | *Pending Braulio M1/M3* |
 | **Claude (Chat / Desktop)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | ✅ Tested (`M2` & `M5`, `19/19` & `18/18` notes accepted, `Code: VERIFIED`) |
-| **ChatGPT (Code Interpreter)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | *Ready to test (`M3`)* |
+| **ChatGPT (Code Interpreter)** | Upload `starfall-agent-v1.0.zip` into a new chat | `"Using your Python/Code Interpreter environment, unzip starfall-agent-v1.0.zip, read AGENTS.md, and run the Starfall review."` | ✅ Tested (`M3`, `16/16 PASS`, `RECALCULATED`, `Code: VERIFIED`, obeyed one-pass rule) |
 | **No AI (Deterministic Backend Only)** | Open a terminal in `starfall-agent/` | `python skills/starfall-review/scripts/run_model.py` | ✅ Verified (`pytest` + CI) |
 
 > **Chat tools note (Claude / ChatGPT):** Chat sandboxes work on an uploaded copy of the folder (Option 1 — Local mode only). Download the generated `Starfall_Comp_Model.xlsx`, `Agent_Review_Report.md`, `payroll_draft.csv`, and `run_log.json` directly from the chat.

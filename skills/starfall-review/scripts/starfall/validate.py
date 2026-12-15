@@ -286,11 +286,12 @@ def validate_notes(
                                 fails.append("V3")
                                 reasons.append(f"Cited row(s) {bad_rows} do not exist in '{fname}'.")
                 elif "workbook" in cite:
-                    tab = str(cite["workbook"])
+                    raw_tab = str(cite["workbook"]).strip()
+                    tab = raw_tab.split("!", 1)[0].strip().strip("'")
                     cid = str(cite.get("id", ""))
                     if tab not in VALID_WORKBOOK_TABS:
                         fails.append("V3")
-                        reasons.append(f"Cited workbook tab '{tab}' does not exist.")
+                        reasons.append(f"Cited workbook tab '{raw_tab}' does not exist.")
                     if cid.startswith("EX-") and cid not in all_ex_ids:
                         fails.append("V3")
                         reasons.append(f"Cited workbook exception ID '{cid}' does not exist.")
