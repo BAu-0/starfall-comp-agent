@@ -1114,6 +1114,18 @@ def _write_crosscheck_tab(
     return {"fail_count_cell": "B2", "last_row": last_row}
 
 
+def _auto_fit_merged_textbox(ws, start_row: int, end_row: int, text: str, chars_per_line: int = 135) -> None:
+    """Distribute dynamic row height across merged rows so wrapped text never clips."""
+    total_lines = 0
+    for para in (text or "").splitlines():
+        total_lines += max(1, (len(para) + chars_per_line - 1) // chars_per_line)
+    total_pts = max(84, total_lines * 15 + 16)
+    num_rows = max(1, end_row - start_row + 1)
+    per_row = round(total_pts / num_rows, 1)
+    for r in range(start_row, end_row + 1):
+        ws.row_dimensions[r].height = per_row
+
+
 def _write_executive_summary_tab(
     ws,
     emp_meta: dict[str, Any],
@@ -1264,8 +1276,7 @@ def _write_executive_summary_tab(
     c_rec.fill = FILL_ZEBRA
     c_rec.alignment = Alignment(wrap_text=True, vertical="top")
     ws.merge_cells(start_row=rec_row + 1, start_column=1, end_row=rec_row + 5, end_column=8)
-    for row_h in range(rec_row + 1, rec_row + 6):
-        ws.row_dimensions[row_h].height = 20
+    _auto_fit_merged_textbox(ws, rec_row + 1, rec_row + 5, recommendations_text)
 
     ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
     ws.page_setup.fitToWidth = 1
@@ -1589,6 +1600,7 @@ def update_workbook_recommendations(
         if target_row is None:
             return {"updated": False, "reason": "section_6_not_found"}
         ws.cell(target_row, 1, final_text)
+        _auto_fit_merged_textbox(ws, target_row, target_row + 4, final_text)
         wb.calculation.fullCalcOnLoad = True
         wb.save(workbook_path)
     finally:
