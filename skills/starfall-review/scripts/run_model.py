@@ -249,7 +249,6 @@ def _run_pipeline(args: argparse.Namespace) -> int:
             run_folder=run_folder,
         )
 
-        rec_md_path = repo_root / "docs" / "recommendations.md"
         recalc_info = build_workbook(
             output_path=run_folder / "Starfall_Comp_Model.xlsx",
             run_id=run_id,
@@ -263,7 +262,6 @@ def _run_pipeline(args: argparse.Namespace) -> int:
             integrity_info=integrity_info,
             paths_dict=paths.as_dict(),
             agent_version=agent_version,
-            recommendations_path=rec_md_path,
         )
         timings["workbook_s"] = round(time.perf_counter() - t_stage, 3)
 

@@ -1256,14 +1256,16 @@ def _write_executive_summary_tab(
         ws.merge_cells(start_row=pr, start_column=2, end_row=pr, end_column=8)
         pr += 1
 
-    # Recommendations (written by Braulio Gonzalez — NEVER authored by AI)
+    # 6. Recommendations (engine baseline; enriched with validated agent recommendations by render_report.py)
     rec_row = pr + 1
-    ws.cell(rec_row, 1, "6. Recommendations (written by Braulio Gonzalez)").font = FONT_SECTION
+    ws.cell(rec_row, 1, "6. Recommendations (validated agent review / engine baseline)").font = FONT_SECTION
     c_rec = ws.cell(rec_row + 1, 1, recommendations_text)
     c_rec.font = FONT_BASE
-    c_rec.fill = FILL_YELLOW
+    c_rec.fill = FILL_ZEBRA
     c_rec.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells(start_row=rec_row + 1, start_column=1, end_row=rec_row + 4, end_column=8)
+    ws.merge_cells(start_row=rec_row + 1, start_column=1, end_row=rec_row + 5, end_column=8)
+    for row_h in range(rec_row + 1, rec_row + 6):
+        ws.row_dimensions[row_h].height = 20
 
     ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
     ws.page_setup.fitToWidth = 1
@@ -1445,12 +1447,27 @@ def build_workbook(
         ws_log.cell(r_i, 2).border = BORDER_CELL
     _autosize_columns(ws_log)
 
-    # Executive Summary
-    rec_text = "[Braulio to write in docs/recommendations.md — human recommendations are never authored by AI]"
-    if recommendations_path and recommendations_path.is_file():
-        loaded_rec = recommendations_path.read_text(encoding="utf-8").strip()
-        if loaded_rec:
-            rec_text = loaded_rec
+    # Dynamic baseline recommendations derived strictly from engine results (enriched by render_report.py after V1-V11)
+    blocking_n = sum(1 for e in engine_result["exceptions"] if e["severity"] == "Blocking")
+    ps = engine_result["payroll"]["summary"]
+    global_env = next((e for e in engine_result["envelopes"] if e["scope"] == "Global"), None)
+    over_envs = [e["scope"] for e in engine_result["envelopes"] if e["status"] == "Over"]
+    env_msg = (
+        f"Envelopes over budget ({', '.join(over_envs)}); apply reduction scenario before Finance sign-off."
+        if over_envs
+        else (
+            f"All incentive envelopes are within budget (Global at {float(global_env['pct_used']) * 100:.1f}%); "
+            "review controlled reduction scenario before final Finance sign-off."
+            if global_env
+            else "Review cost envelopes before final Finance sign-off."
+        )
+    )
+    rec_text = (
+        f"1. Payroll governance: {ps['ready']} lines are Ready for human sign-off and {ps['hold']} lines are on Hold "
+        f"({blocking_n} Blocking exception(s) require owner resolution before release; nothing has been released).\n"
+        f"2. Budget posture: {env_msg}\n"
+        "3. Policy & review follow-up: confirm open policy defaults (P1-P6) with their owners and see Agent_Review_Report.md for item-by-item actions."
+    )
     _write_executive_summary_tab(
         ws_exec, emp_meta, pay_meta, rules, policies, engine_result, reconciliation, policy_impact, rec_text
     )
@@ -1515,3 +1532,67 @@ def _recalculate_and_crosscheck(workbook_path: Path, fail_cell: str) -> dict[str
         return {"status": "RECALCULATED", "crosscheck_fails": fails}
     finally:
         wb_eval.close()
+
+
+def update_workbook_recommendations(
+    *,
+    workbook_path: Path,
+    validated: dict[str, Any],
+    engine_state: dict[str, Any],
+) -> dict[str, Any]:
+    """Populate Executive Summary Section 6 with validator-approved agent recommendations (V1-V11)."""
+    if not workbook_path.is_file():
+        return {"updated": False, "reason": "workbook_not_found"}
+
+    accepted_notes = [n["note"] for n in validated.get("notes", []) if n.get("status") == "ACCEPTED" and n.get("note")]
+    ceo_block = validated.get("ceo_summary", {})
+    ceo_ok = ceo_block.get("status") == "ACCEPTED" and bool(ceo_block.get("text"))
+
+    if not accepted_notes and not ceo_ok:
+        return {"updated": False, "reason": "no_validated_agent_content_kept_engine_baseline"}
+
+    parts: list[str] = []
+    if ceo_ok:
+        parts.append(f"Validated Agent Summary: {ceo_block['text']}")
+
+    p1_recs: list[str] = []
+    seen: set[str] = set()
+    for note in accepted_notes:
+        if note.get("priority") not in ("P1", "P2"):
+            continue
+        owner = note.get("owner", "")
+        rec = str(note.get("recommendation", "")).strip()
+        eid = note.get("exception_id", "")
+        if not rec or rec.lower() in seen:
+            continue
+        seen.add(rec.lower())
+        p1_recs.append(f"- [{note.get('priority')} | {eid} | {owner}] {rec}")
+        if len(p1_recs) >= 4:
+            break
+
+    if p1_recs:
+        parts.append("Top Validated Actions:\n" + "\n".join(p1_recs))
+    parts.append("Status: DRAFT for human decision — nothing approved or released.")
+    final_text = "\n".join(parts)
+
+    wb = openpyxl.load_workbook(workbook_path, data_only=False)
+    try:
+        if "Executive Summary" not in wb.sheetnames:
+            return {"updated": False, "reason": "missing_executive_summary"}
+        ws = wb["Executive Summary"]
+        target_row = None
+        for r in range(1, ws.max_row + 1):
+            val = ws.cell(r, 1).value
+            if isinstance(val, str) and val.startswith("6. Recommendations"):
+                target_row = r + 1
+                break
+        if target_row is None:
+            return {"updated": False, "reason": "section_6_not_found"}
+        ws.cell(target_row, 1, final_text)
+        wb.calculation.fullCalcOnLoad = True
+        wb.save(workbook_path)
+    finally:
+        wb.close()
+
+    recalc = _recalculate_and_crosscheck(workbook_path, "B2")
+    return {"updated": True, "recalc": recalc}

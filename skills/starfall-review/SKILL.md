@@ -62,7 +62,7 @@ Do NOT edit `notes.json` after this step, even if notes are rejected.
 
 ## Step 6 — Build the report
 Run: `python skills/starfall-review/scripts/render_report.py --run <run_id>`
-It writes `<run_folder>/Agent_Review_Report.md` from validated notes only.
+It writes `<run_folder>/Agent_Review_Report.md` and updates `Starfall_Comp_Model.xlsx › Executive Summary › 6. Recommendations` from validated notes only.
 
 ## Step 7 — Report to the user (chat)
 Use the "Chat message template" below. Cite files, rows, tabs and exception IDs exactly.

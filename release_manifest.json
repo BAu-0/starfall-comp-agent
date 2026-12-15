@@ -6,13 +6,13 @@
     "config/controls.yaml": "2b634e33824e7e27c140ef51f02602f500ecff90c3f1e1bd2cc277a92ba97c38",
     "config/paths.yaml": "2e0ee2a11b2b4fc321726498b4722d104fabf920588143c13da4c24122a7184a",
     "config/policies.yaml": "d5c878c1bf7bb2d124899d6219a7439e513402c69830adf74a329fded3f2ba01",
-    "skills/starfall-review/SKILL.md": "ae9a6d3503a206ce7e4bc3e059b816431bc9999c31642726fc98902181fc4c37",
+    "skills/starfall-review/SKILL.md": "31ac127179478eda88e6c94191b81f2b454f1d1a29df8c74304395e16aa619eb",
     "skills/starfall-review/scripts/check_notes.py": "f2b543767e4824bd3dbab99263f85a338578d78372a36217466e8f7333efddc4",
     "skills/starfall-review/scripts/inspect.py": "17c725835704673d9384bb2c956a6733e5bd79cbe0ed8827ca35b8b1fe5ef396",
     "skills/starfall-review/scripts/make_release_manifest.py": "729e974d0dfbf91082e1546931884c06bd546b4a56891a2c27214fa470e12bd8",
     "skills/starfall-review/scripts/record_decision.py": "e2de02bf3f210f22831d1ec224abfa979e1812fd076638930985c55d192bce9e",
-    "skills/starfall-review/scripts/render_report.py": "ba008450250e5f0dd905f4d26864cbbccc491392ac39e6173f6964e8f58425fd",
-    "skills/starfall-review/scripts/run_model.py": "47504635c59b2cb3647e86b5b9448bc2dd41653796589e196c3828714083dece",
+    "skills/starfall-review/scripts/render_report.py": "d3f1eedf85b311edaf89a0ea8ec6772afe5c7b6d6f8567dbdc593e9414a3cd78",
+    "skills/starfall-review/scripts/run_model.py": "2a7e14433d1c803bc11e0fd4b846d4aaae2132545762071f7e3312319a1fb36d",
     "skills/starfall-review/scripts/starfall/__init__.py": "fcfeb10f72ceeeabbd80a56325fac0fac7ebe155cb622d33a7b8454c5fc267a1",
     "skills/starfall-review/scripts/starfall/brief.py": "931a11af4640c1f4ae7607408c6c2c696e672b2d7c8ecbc77b28677e8324068c",
     "skills/starfall-review/scripts/starfall/checks.py": "0214ac5765432067a4dd3433beee9d49cb217bc9079134d89b11afe61fd850e1",
@@ -29,7 +29,7 @@
     "skills/starfall-review/scripts/starfall/rules.py": "5e1d7259ad97b606ab8367db36746011e7ba9938dd4f09c3569558a3db76b7c8",
     "skills/starfall-review/scripts/starfall/runlog.py": "3b2be99337332923078e4dbb3528b11771f2d32dc572eb42268a85a89d737c8b",
     "skills/starfall-review/scripts/starfall/validate.py": "583c6dbda55bef7228980376f9a04443c26e1a82fc7c888d91e58a129482b6e1",
-    "skills/starfall-review/scripts/starfall/workbook.py": "64892af83ca26866ec82d5b0bbf69692d27cba2fa621319c14a26db0e0e94d31"
+    "skills/starfall-review/scripts/starfall/workbook.py": "c3c1a53504619fcd407aa2750ea5bb3ed135ececa7906fa6e2f975c50817e70e"
   },
   "model_version": "1.0.0",
   "policy_version": "1.0.0"

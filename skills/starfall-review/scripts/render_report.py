@@ -15,6 +15,7 @@ from starfall.integrity import read_agent_version
 from starfall.paths import get_repo_root, load_paths
 from starfall.report import render_review_report
 from starfall.runlog import find_latest_run_folder
+from starfall.workbook import update_workbook_recommendations
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -55,7 +56,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     out_path = run_folder / "Agent_Review_Report.md"
     out_path.write_text(md, encoding="utf-8")
-    print(json.dumps({"run_id": engine_state["run_id"], "report": str(out_path)}))
+
+    wb_update = update_workbook_recommendations(
+        workbook_path=run_folder / "Starfall_Comp_Model.xlsx",
+        validated=validated,
+        engine_state=engine_state,
+    )
+    print(
+        json.dumps(
+            {
+                "run_id": engine_state["run_id"],
+                "report": str(out_path),
+                "workbook_recommendations_updated": wb_update.get("updated", False),
+            }
+        )
+    )
     return 0
 
 
